@@ -10,53 +10,72 @@
   <style>
     :root {
       --navy: #4A1D7A; --navy-hover: #3B1464; --gold: #EA580C; --gold-bright: #FBBF24; --gold-soft: #FFF7ED;
-      --bg: #F8F7FC; --surface: #FFFFFF; --text: #1E1B2E; --muted: #64748B; --border: #E5E0F0;
+      --bg: #F8F7FC; --surface: #FFFFFF; --text: #1E1B2E; --muted: #64748B; --border: #E6E1F2;
       --green: #15803D; --blue: #1D4ED8; --amber: #D97706; --red: #B91C1C;
     }
     * { box-sizing: border-box; }
     html, body { width: 100%; overflow-x: hidden; }
-    body { margin: 0; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--bg); color: var(--text); padding-bottom: 68px; }
+    body { margin: 0; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--bg); color: var(--text); padding-bottom: 68px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
     @media (min-width: 768px) { body { padding-bottom: 0; } }
+    h1, h2, h3 { text-wrap: balance; }
     .serif { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; letter-spacing: -0.02em; }
     .mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
     .hidden { display: none !important; }
+    button:focus-visible, a:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
 
     header { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,0.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
-    .header-inner { max-width: 1080px; margin: 0 auto; padding: 0 16px; height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .header-inner { max-width: 1080px; margin: 0 auto; padding: 0 20px; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--navy); font-size: 16px; cursor: pointer; border: 0; background: none; padding: 0; white-space: nowrap; flex-shrink: 0; }
     .brand-logo { height: 36px; width: auto; display: block; object-fit: contain; flex-shrink: 0; }
     .brand-sep { width: 1px; height: 22px; background: #DDD6FE; display: none; }
     .brand-title { display: none; }
     @media (min-width: 520px) { .brand-sep { display: inline-block; } .brand-title { display: inline; } }
-    .nav-desktop { display: none; gap: 22px; }
+    .nav-desktop { display: none; gap: 24px; }
     @media (min-width: 768px) { .nav-desktop { display: flex; } }
-    .nav-link { background: none; border: 0; font-size: 14px; font-weight: 500; color: var(--muted); cursor: pointer; padding: 17px 0; position: relative; font-family: inherit; white-space: nowrap; }
+    .nav-link { background: none; border: 0; font-size: 14px; font-weight: 500; color: var(--muted); cursor: pointer; padding: 20px 0; position: relative; font-family: inherit; white-space: nowrap; transition: color 0.15s; }
+    .nav-link:hover { color: var(--navy); }
     .nav-link.active { color: var(--navy); font-weight: 700; }
     .nav-link.active::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2.5px; background: #F59E0B; }
 
-    .hero { background: linear-gradient(125deg, #2D0F4F 0%, #4A1D7A 60%, #6B21A8 100%); color: #fff; border-bottom: 3px solid #F59E0B; padding: 26px 16px; }
-    .hero.embed-compact { padding: 18px 16px; }
+    .hero { background: linear-gradient(125deg, #2D0F4F 0%, #4A1D7A 60%, #6B21A8 100%); color: #fff; border-bottom: 2px solid #F59E0B; padding: 28px 20px; }
+    .hero.embed-compact { padding: 18px 20px; }
     .hero-inner { max-width: 1080px; margin: 0 auto; }
-    .hero-kicker { color: #FBBF24; font-size: 12px; font-weight: 600; margin: 0 0 4px; }
-    .hero h1 { margin: 0 0 6px; font-size: clamp(21px, 3.6vw, 30px); line-height: 1.2; }
-    .hero p { margin: 0; color: #E9D5FF; font-size: 13px; max-width: 640px; line-height: 1.55; }
+    .hero-kicker { color: #FBBF24; font-size: 12px; font-weight: 600; margin: 0 0 6px; }
+    .hero h1 { margin: 0 0 8px; font-size: clamp(22px, 3.6vw, 32px); line-height: 1.2; font-weight: 800; }
+    .hero p { margin: 0; color: #E9D5FF; font-size: 13.5px; max-width: 640px; line-height: 1.6; }
 
-    main { max-width: 1080px; margin: 20px auto; padding: 0 16px 28px; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px; }
-    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    main { max-width: 1080px; margin: 24px auto; padding: 0 20px 32px; }
+    @media (max-width: 639px) { main { margin: 16px auto; padding: 0 14px 28px; } }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 26px 28px; box-shadow: 0 1px 2px rgba(45,15,79,0.04); }
+    @media (max-width: 639px) { .card { padding: 20px 18px; } }
+    .card-head { border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 22px; }
+    .card-head h2 { margin: 0; font-size: 20px; color: var(--navy); }
+    .card-head p { margin: 6px 0 0; font-size: 13px; color: var(--muted); line-height: 1.55; }
+    .form-sec-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 14px; }
+    .form-sec-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: var(--gold); }
+    .form-sec-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--navy); margin: 0; }
+    .form-divider { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 16px 20px; }
     @media (min-width: 640px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
 
     label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #1E1B2E; }
-    input, select, textarea { width: 100%; min-height: 44px; padding: 10px 12px; font-size: 14px; border: 1px solid #CBD5E1; border-radius: 8px; font-family: inherit; background: #fff; }
-    input:focus, select:focus, textarea:focus { outline: 2px solid rgba(74,29,122,0.18); border-color: var(--navy); }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 18px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; border: 1px solid transparent; font-family: inherit; white-space: nowrap; text-decoration: none; }
+    input, select, textarea { width: 100%; min-height: 44px; padding: 10px 13px; font-size: 14px; border: 1px solid #CBD5E1; border-radius: 8px; font-family: inherit; background: #fff; color: var(--text); transition: border-color 0.15s, box-shadow 0.15s; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 3px rgba(74,29,122,0.14); }
+    #nim-lookup-hint { font-size: 12px; margin-top: 6px; line-height: 1.45; }
+    #nim-lookup-hint:empty { display: none; }
+    .upload-zone { border: 1.5px dashed #C4B5FD; border-radius: 10px; padding: 16px; background: #FAF8FE; transition: border-color 0.15s, background-color 0.15s; }
+    .upload-zone:hover { border-color: var(--navy); }
+    .upload-zone input[type="file"] { border: 0; padding: 2px 0; min-height: auto; background: transparent; font-size: 13px; color: #334155; cursor: pointer; }
+    .upload-zone input[type="file"]::file-selector-button { margin-right: 12px; padding: 8px 14px; border-radius: 7px; border: 1px solid #D8CCF0; background: #FFFFFF; color: var(--navy); font-family: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; transition: background-color 0.15s, border-color 0.15s; }
+    .upload-zone input[type="file"]::file-selector-button:hover { background: #F3E8FF; border-color: var(--navy); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 20px; border-radius: 8px; font-size: 13.5px; font-weight: 600; cursor: pointer; border: 1px solid transparent; font-family: inherit; white-space: nowrap; text-decoration: none; transition: background-color 0.15s, border-color 0.15s; }
     .btn-primary { background: var(--navy); color: #fff; }
     .btn-primary:hover { background: var(--navy-hover); }
     .btn-outline { background: #fff; color: var(--navy); border-color: #D8CCF0; }
     .btn-outline:hover { border-color: var(--navy); background: #FAF5FF; }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
-    .alert { padding: 12px 14px; border-radius: 8px; font-size: 13px; margin-bottom: 14px; }
+    .alert { padding: 12px 14px; border-radius: 8px; font-size: 13px; margin-bottom: 16px; }
     .alert-err { background: #FEF2F2; color: #991B1B; border: 1px solid #FECACA; }
     .alert-ok { background: #F0FDF4; color: #166534; border: 1px solid #BBF7D0; }
     .custom-box { background: var(--gold-soft); border: 1px solid rgba(245,158,11,0.55); border-radius: 8px; padding: 14px; }
@@ -65,16 +84,17 @@
     .st-menunggu { color: var(--amber); font-weight: 700; }
     .st-revisi { color: var(--red); font-weight: 700; }
 
-    .mobile-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 45; background: rgba(255,255,255,0.97); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(3, 1fr); height: 58px; }
+    .mobile-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 45; background: rgba(255,255,255,0.97); backdrop-filter: blur(8px); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(3, 1fr); height: 58px; }
     @media (min-width: 768px) { .mobile-nav { display: none; } }
     .mobile-nav button { border: 0; background: none; font-size: 11px; font-weight: 600; color: var(--muted); cursor: pointer; white-space: nowrap; }
     .mobile-nav button.active { color: var(--navy); border-top: 2.5px solid #F59E0B; }
 
-    .inline-guide { margin-top: 12px; padding: 14px 16px; background: #FAF8FE; border: 1px solid var(--border); border-radius: 10px; font-size: 13px; color: #334155; }
-    .inline-guide-title { font-weight: 700; color: var(--navy); margin-bottom: 6px; }
-    .inline-guide ul { margin: 0; padding-left: 18px; line-height: 1.6; }
-    .inline-guide li { margin-bottom: 4px; }
+    .inline-guide { margin-top: 14px; padding: 16px 18px; background: #FAF8FE; border: 1px solid var(--border); border-radius: 10px; font-size: 13px; color: #334155; }
+    .inline-guide-title { font-weight: 700; color: var(--navy); margin-bottom: 8px; font-size: 13px; }
+    .inline-guide ul { margin: 0; padding-left: 18px; line-height: 1.65; }
+    .inline-guide li { margin-bottom: 5px; }
     .inline-guide li:last-child { margin-bottom: 0; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
     @media print { header, .hero, .mobile-nav, .no-print { display: none !important; } body { background: #fff; } }
   </style>
 </head>
@@ -91,7 +111,7 @@
         <button class="nav-link" id="nav-lacak" onclick="handleMenuClick('lacak')">Lacak Status</button>
         <button class="nav-link" id="nav-verifikasi" onclick="handleMenuClick('verifikasi')">Verifikasi QR</button>
       </nav>
-      <button class="btn btn-primary" style="min-height:38px;padding:7px 14px" onclick="handleMenuClick('lacak')">Cek Status</button>
+      <button class="btn btn-primary" style="min-height:38px;padding:7px 14px;font-size:13px" onclick="handleMenuClick('lacak')">Cek Status</button>
     </div>
   </header>
 
@@ -106,58 +126,77 @@
   <main>
     <!-- FORMULIR PENGAJUAN -->
     <section id="view-ajukan" class="card">
-      <h2 class="serif" style="margin-top:0;color:var(--navy)">Formulir Pengajuan Pengesahan</h2>
+      <div class="card-head">
+        <h2 class="serif">Formulir Pengajuan Pengesahan</h2>
+        <p>Isi NIM terlebih dahulu untuk pengisian otomatis data mahasiswa yang pernah terdaftar, lalu unggah dokumen PDF.</p>
+      </div>
       <div id="form-feedback"></div>
       <form id="submission-form" onsubmit="handleSubmitForm(event)">
-        <div class="grid-2">
-          <div>
-            <label for="f-nim">NIM (Format XX.XX.XXXX) *</label>
-            <input id="f-nim" class="mono" inputmode="numeric" required minlength="10" maxlength="10" pattern="\d{2}\.\d{2}\.\d{4}" title="Format NIM wajib XX.XX.XXXX (contoh: 22.11.4567)" placeholder="Contoh: 22.11.4567" oninput="handleNimInput(this)" />
-            <div id="nim-lookup-hint" style="font-size:12px;margin-top:5px;min-height:16px"></div>
+        <div>
+          <div class="form-sec-head">
+            <span class="form-sec-num">01.</span>
+            <h3 class="form-sec-title">Identitas Mahasiswa</h3>
           </div>
-          <div><label for="f-nama">Nama Lengkap Mahasiswa *</label><input id="f-nama" required minlength="3" placeholder="Sesuai KTM" /></div>
-          <div>
-            <label for="f-fakultas">Fakultas *</label>
-            <select id="f-fakultas" onchange="updateProdiOptions()" required>
-              <option value="" selected disabled>-- Pilih Fakultas --</option>
-              <option value="Fakultas Ilmu Komputer">Fakultas Ilmu Komputer</option>
-              <option value="Fakultas Ekonomi dan Sosial">Fakultas Ekonomi dan Sosial</option>
-              <option value="Fakultas Sains dan Teknologi">Fakultas Sains dan Teknologi</option>
-            </select>
+          <div class="grid-2">
+            <div>
+              <label for="f-nim">NIM (Format XX.XX.XXXX) *</label>
+              <input id="f-nim" class="mono" inputmode="numeric" required minlength="10" maxlength="10" pattern="\d{2}\.\d{2}\.\d{4}" title="Format NIM wajib XX.XX.XXXX (contoh: 22.11.4567)" placeholder="Contoh: 22.11.4567" oninput="handleNimInput(this)" />
+              <div id="nim-lookup-hint"></div>
+            </div>
+            <div><label for="f-nama">Nama Lengkap Mahasiswa *</label><input id="f-nama" required minlength="3" placeholder="Sesuai KTM" /></div>
+            <div>
+              <label for="f-fakultas">Fakultas *</label>
+              <select id="f-fakultas" onchange="updateProdiOptions()" required>
+                <option value="" selected disabled>-- Pilih Fakultas --</option>
+                <option value="Fakultas Ilmu Komputer">Fakultas Ilmu Komputer</option>
+                <option value="Fakultas Ekonomi dan Sosial">Fakultas Ekonomi dan Sosial</option>
+                <option value="Fakultas Sains dan Teknologi">Fakultas Sains dan Teknologi</option>
+              </select>
+            </div>
+            <div>
+              <label for="f-prodi">Program Studi *</label>
+              <select id="f-prodi" required disabled>
+                <option value="" selected disabled>-- Pilih Fakultas Terlebih Dahulu --</option>
+              </select>
+            </div>
           </div>
-          <div>
-            <label for="f-prodi">Program Studi *</label>
-            <select id="f-prodi" required disabled>
-              <option value="" selected disabled>-- Pilih Fakultas Terlebih Dahulu --</option>
-            </select>
-          </div>
-        </div>
-        <div style="margin-top:16px">
-          <label for="f-kontak">Email Mahasiswa AMIKOM (@students.amikom.ac.id) *</label>
-          <input id="f-kontak" name="email" type="email" autocomplete="email" required pattern="^[^\s@]+@students\.amikom\.ac\.id$" title="Wajib menggunakan email berdomain @students.amikom.ac.id" placeholder="nama@students.amikom.ac.id" />
-          <div id="email-hint" style="font-size:12px;color:var(--muted);margin-top:5px">
-            Wajib menggunakan email kampus berdomain <strong style="color:var(--navy)">@students.amikom.ac.id</strong>. Barcode QR Code (ACC) atau pemberitahuan penolakan akan dikirim ke email ini.
-          </div>
-        </div>
-        <div style="margin-top:16px">
-          <label for="f-jenis">Jenis Pengesahan *</label>
-          <select id="f-jenis" onchange="toggleCustomJenis()" required></select>
-          <div id="jenis-guide-box" class="inline-guide hidden"></div>
-        </div>
-        <div id="custom-jenis-wrap" class="custom-box hidden" style="margin-top:12px">
-          <label for="f-jenis-lainnya">Tuliskan Jenis Pengesahan Lainnya *</label>
-          <input id="f-jenis-lainnya" placeholder="Tuliskan jenis pengesahan Anda secara spesifik" />
-        </div>
-        <div style="margin-top:16px">
-          <label for="f-file">Unggah Berkas Pengesahan (PDF saja, maks. 10 MB) *</label>
-          <div style="border:1.5px dashed #C4B5FD;border-radius:10px;padding:14px;background:#FAF8FE">
-            <input id="f-file" type="file" accept=".pdf,application/pdf" required onchange="handleFilePicked(this)" style="border:0;padding:4px 0;min-height:auto;background:transparent" />
-            <div id="f-file-info" style="font-size:12px;color:var(--muted);margin-top:6px">
-              Wajib mengunggah berkas dokumen dalam format PDF (.pdf, maks. 10 MB).
+          <div style="margin-top:16px">
+            <label for="f-kontak">Email Mahasiswa AMIKOM (@students.amikom.ac.id) *</label>
+            <input id="f-kontak" name="email" type="email" autocomplete="email" required pattern="^[^\s@]+@students\.amikom\.ac\.id$" title="Wajib menggunakan email berdomain @students.amikom.ac.id" placeholder="nama@students.amikom.ac.id" />
+            <div id="email-hint" style="font-size:12px;color:var(--muted);margin-top:6px;line-height:1.5">
+              Wajib menggunakan email kampus berdomain <strong style="color:var(--navy)">@students.amikom.ac.id</strong>. Barcode QR Code (ACC) atau pemberitahuan penolakan akan dikirim ke email ini.
             </div>
           </div>
         </div>
-        <div style="margin-top:20px;display:flex;justify-content:flex-end">
+
+        <hr class="form-divider" />
+
+        <div>
+          <div class="form-sec-head">
+            <span class="form-sec-num">02.</span>
+            <h3 class="form-sec-title">Dokumen &amp; Berkas Pengesahan</h3>
+          </div>
+          <div>
+            <label for="f-jenis">Jenis Pengesahan *</label>
+            <select id="f-jenis" onchange="toggleCustomJenis()" required></select>
+            <div id="jenis-guide-box" class="inline-guide hidden"></div>
+          </div>
+          <div id="custom-jenis-wrap" class="custom-box hidden" style="margin-top:14px">
+            <label for="f-jenis-lainnya">Tuliskan Jenis Pengesahan Lainnya *</label>
+            <input id="f-jenis-lainnya" placeholder="Tuliskan jenis pengesahan Anda secara spesifik" />
+          </div>
+          <div style="margin-top:16px">
+            <label for="f-file">Unggah Berkas Pengesahan (PDF saja, maks. 10 MB) *</label>
+            <div class="upload-zone">
+              <input id="f-file" type="file" accept=".pdf,application/pdf" required onchange="handleFilePicked(this)" />
+              <div id="f-file-info" style="font-size:12px;color:var(--muted);margin-top:8px;line-height:1.45">
+                Wajib mengunggah berkas dokumen dalam format PDF (.pdf, maks. 10 MB).
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:24px;padding-top:18px;border-top:1px solid var(--border);display:flex;justify-content:flex-end">
           <button type="submit" id="btn-submit" class="btn btn-primary">Unggah &amp; Kirim Pengajuan</button>
         </div>
       </form>
@@ -210,7 +249,7 @@
     }
     const _qs = new URLSearchParams(window.location.search);
     const IS_APPS_SCRIPT = false;
-    const API_BASE = "https://script.google.com/macros/s/AKfycbw8F3s7xG-ZjafWtHnY9Zo5isv18iBPDM1Sj5WnaBftddWgMhNY7ljOPrVLscIIVuqKpw/exec";
+    const API_BASE = "https://script.google.com/macros/s/AKfycbwBMlCqQBmyD7DotkRjvigbxrunGIFIUtbYmYCpC4JHmXqHqC_E-dxPYk9WQTFy3mOW/exec";
     const INITIAL_VERIFY = stripWrappingQuotes(_qs.get('verify') || '');
     const INITIAL_TAB = stripWrappingQuotes(_qs.get('tab') || '').toLowerCase();
     const IS_EMBED = _qs.get('embed') === '1' || window.self !== window.top;
