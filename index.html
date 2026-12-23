@@ -249,7 +249,7 @@
     }
     const _qs = new URLSearchParams(window.location.search);
     const IS_APPS_SCRIPT = false;
-    const API_BASE = "https://script.google.com/macros/s/AKfycbwBMlCqQBmyD7DotkRjvigbxrunGIFIUtbYmYCpC4JHmXqHqC_E-dxPYk9WQTFy3mOW/exec";
+    const API_BASE = "https://script.google.com/a/macros/amikom.ac.id/s/AKfycbwBMlCqQBmyD7DotkRjvigbxrunGIFIUtbYmYCpC4JHmXqHqC_E-dxPYk9WQTFy3mOW/exec";
     const INITIAL_VERIFY = stripWrappingQuotes(_qs.get('verify') || '');
     const INITIAL_TAB = stripWrappingQuotes(_qs.get('tab') || '').toLowerCase();
     const IS_EMBED = _qs.get('embed') === '1' || window.self !== window.top;
@@ -340,7 +340,17 @@
       if (d.length <= 4) return d.slice(0, 2) + '.' + d.slice(2);
       return d.slice(0, 2) + '.' + d.slice(2, 4) + '.' + d.slice(4);
     }
-    function fmtDate(iso) { if (!iso) return '—'; const d = new Date(iso); return isNaN(d.getTime()) ? esc(iso) : d.toLocaleDateString('id-ID', { day:'2-digit', month:'short', year:'numeric' }); }
+    function fmtDate(iso) {
+      if (!iso) return '—';
+      var s = String(iso).trim();
+      var m = s.match(/^(\d{4})-(\d{2})-(\d{2})(.*)$/);
+      if (m) {
+        var p2 = parseInt(m[2], 10), p3 = parseInt(m[3], 10);
+        if (p2 > 12 && p3 >= 1 && p3 <= 12) s = m[1] + '-' + m[3] + '-' + m[2] + (m[4] || '');
+      }
+      var d = new Date(s);
+      return isNaN(d.getTime()) ? esc(iso) : d.toLocaleDateString('id-ID', { day:'2-digit', month:'short', year:'numeric', timeZone:'Asia/Jakarta' });
+    }
     function statusClass(st) { return st === 'ACC' ? 'st-disahkan' : st === 'Ditolak' ? 'st-revisi' : 'st-menunggu'; }
     function statusLabel(st) { return st === 'ACC' ? 'ACC (Disahkan)' : st === 'Ditolak' ? 'Ditolak' : 'Menunggu Eksekusi'; }
 
