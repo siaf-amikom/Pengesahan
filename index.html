@@ -81,17 +81,17 @@
 <body>
   <header>
     <div class="header-inner">
-      <button class="brand serif" onclick="switchTab('ajukan')" aria-label="Beranda E-Pengesahan Universitas AMIKOM Yogyakarta">
+      <button class="brand serif" onclick="handleMenuClick('ajukan')" aria-label="Beranda E-Pengesahan Universitas AMIKOM Yogyakarta">
         <img alt="Universitas AMIKOM Yogyakarta" width="97" height="36" class="brand-logo js-amikom-logo" />
         <span class="brand-sep" aria-hidden="true"></span>
         <span class="brand-title">E-Pengesahan</span>
       </button>
       <nav class="nav-desktop">
-        <button class="nav-link active" id="nav-ajukan" onclick="switchTab('ajukan')">Ajukan Pengesahan</button>
-        <button class="nav-link" id="nav-lacak" onclick="switchTab('lacak')">Lacak Status</button>
-        <button class="nav-link" id="nav-verifikasi" onclick="switchTab('verifikasi')">Verifikasi QR</button>
+        <button class="nav-link active" id="nav-ajukan" onclick="handleMenuClick('ajukan')">Ajukan Pengesahan</button>
+        <button class="nav-link" id="nav-lacak" onclick="handleMenuClick('lacak')">Lacak Status</button>
+        <button class="nav-link" id="nav-verifikasi" onclick="handleMenuClick('verifikasi')">Verifikasi QR</button>
       </nav>
-      <button class="btn btn-primary" style="min-height:38px;padding:7px 14px" onclick="switchTab('lacak')">Cek Status</button>
+      <button class="btn btn-primary" style="min-height:38px;padding:7px 14px" onclick="handleMenuClick('lacak')">Cek Status</button>
     </div>
   </header>
 
@@ -194,9 +194,9 @@
   </main>
 
   <nav class="mobile-nav">
-    <button class="active" id="mnav-ajukan" onclick="switchTab('ajukan')">Ajukan</button>
-    <button id="mnav-lacak" onclick="switchTab('lacak')">Lacak Status</button>
-    <button id="mnav-verifikasi" onclick="switchTab('verifikasi')">Verifikasi QR</button>
+    <button class="active" id="mnav-ajukan" onclick="handleMenuClick('ajukan')">Ajukan</button>
+    <button id="mnav-lacak" onclick="handleMenuClick('lacak')">Lacak Status</button>
+    <button id="mnav-verifikasi" onclick="handleMenuClick('verifikasi')">Verifikasi QR</button>
   </nav>
 
   
@@ -208,10 +208,14 @@
       }
       return s;
     }
+    const _qs = new URLSearchParams(window.location.search);
     const IS_APPS_SCRIPT = false;
-    const API_BASE = "https://script.google.com/a/macros/amikom.ac.id/s/AKfycbwBMlCqQBmyD7DotkRjvigbxrunGIFIUtbYmYCpC4JHmXqHqC_E-dxPYk9WQTFy3mOW/exec";
-    const INITIAL_VERIFY = stripWrappingQuotes(new URLSearchParams(window.location.search).get('verify') || '');
-    const IS_EMBED = new URLSearchParams(window.location.search).get('embed') === '1' || window.self !== window.top;
+    const API_BASE = "https://script.google.com/macros/s/AKfycbw8F3s7xG-ZjafWtHnY9Zo5isv18iBPDM1Sj5WnaBftddWgMhNY7ljOPrVLscIIVuqKpw/exec";
+    const INITIAL_VERIFY = stripWrappingQuotes(_qs.get('verify') || '');
+    const INITIAL_TAB = stripWrappingQuotes(_qs.get('tab') || '').toLowerCase();
+    const IS_EMBED = _qs.get('embed') === '1' || window.self !== window.top;
+    const OPEN_MENU_NEW_TAB = _qs.get('newtab') === '1';
+    const PUBLIC_PORTAL_URL = window.location.origin + window.location.pathname;
     const WEB_APP_URL = window.location.origin + window.location.pathname;
     const DETECTED_USER_EMAIL = '';
     
@@ -313,7 +317,7 @@
           else if (method === 'verify') runner.apiPublicVerify(args.kode);
           return;
         }
-        var IS_GAS_API = /script\.google\.com\/(?:a\/macros\/[^/]+\/)?macros\/s\//i.test(API_BASE);
+        var IS_GAS_API = /script\.google\.com\/(?:a\/macros\/[^/]+\/s\/|macros\/s\/)/i.test(API_BASE);
         var url = '';
         var opts = { method: 'GET', redirect: 'follow' };
         if (IS_GAS_API) {
@@ -415,6 +419,24 @@
         'Lembar pengesahan dengan QR Code yang telah terverifikasi ditempel dengan rapi, tidak buram, dan menyesuaikan ruang lembar pengesahan.'
       ]
     };
+
+    function handleMenuClick(tab) {
+      if (OPEN_MENU_NEW_TAB) {
+        var base = String(PUBLIC_PORTAL_URL || WEB_APP_URL || '').replace(/\/+$/, '');
+        if (base) {
+          var sep = /\/exec$/i.test(base) ? '?tab=' : '/?tab=';
+          var a = document.createElement('a');
+          a.href = base + sep + encodeURIComponent(tab);
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          return;
+        }
+      }
+      switchTab(tab);
+    }
 
     function switchTab(tab) {
       ['ajukan', 'lacak', 'verifikasi'].forEach(function (v) {
@@ -949,7 +971,11 @@
         }
       }).catch(function () {});
 
-      if (INITIAL_VERIFY && INITIAL_VERIFY.length >= 3) openVerifyCode(INITIAL_VERIFY);
+      if (INITIAL_VERIFY && INITIAL_VERIFY.length >= 3) {
+        openVerifyCode(INITIAL_VERIFY);
+      } else if (INITIAL_TAB === 'lacak' || INITIAL_TAB === 'verifikasi' || INITIAL_TAB === 'ajukan') {
+        switchTab(INITIAL_TAB);
+      }
     })();
   </script>
 </body>
