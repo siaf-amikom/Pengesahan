@@ -23,76 +23,92 @@
     .hidden { display: none !important; }
     button:focus-visible, a:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
 
-    header { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,0.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
-    .header-inner { max-width: 1080px; margin: 0 auto; padding: 0 20px; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--navy); font-size: 16px; cursor: pointer; border: 0; background: none; padding: 0; white-space: nowrap; flex-shrink: 0; }
-    .brand-logo { height: 36px; width: auto; display: block; object-fit: contain; flex-shrink: 0; }
-    .brand-sep { width: 1px; height: 22px; background: #DDD6FE; display: none; }
+    header { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,0.97); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+    .header-inner { max-width: 1080px; margin: 0 auto; padding: 0 18px; height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--navy); font-size: 15px; cursor: pointer; border: 0; background: none; padding: 0; white-space: nowrap; flex-shrink: 0; }
+    .brand-logo { height: 30px; width: auto; display: block; object-fit: contain; flex-shrink: 0; }
+    .brand-sep { width: 1px; height: 18px; background: #DDD6FE; display: none; }
     .brand-title { display: none; }
     @media (min-width: 520px) { .brand-sep { display: inline-block; } .brand-title { display: inline; } }
-    .nav-desktop { display: none; gap: 24px; }
+    .nav-desktop { display: none; gap: 22px; }
     @media (min-width: 768px) { .nav-desktop { display: flex; } }
-    .nav-link { background: none; border: 0; font-size: 14px; font-weight: 500; color: var(--muted); cursor: pointer; padding: 20px 0; position: relative; font-family: inherit; white-space: nowrap; transition: color 0.15s; }
+    .nav-link { background: none; border: 0; font-size: 13.5px; font-weight: 500; color: var(--muted); cursor: pointer; padding: 15px 0; position: relative; font-family: inherit; white-space: nowrap; transition: color 0.15s; }
     .nav-link:hover { color: var(--navy); }
     .nav-link.active { color: var(--navy); font-weight: 700; }
     .nav-link.active::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2.5px; background: #F59E0B; }
 
-    .hero { background: linear-gradient(125deg, #2D0F4F 0%, #4A1D7A 60%, #6B21A8 100%); color: #fff; border-bottom: 2px solid #F59E0B; padding: 28px 20px; }
-    .hero.embed-compact { padding: 18px 20px; }
-    .hero-inner { max-width: 1080px; margin: 0 auto; }
-    .hero-kicker { color: #FBBF24; font-size: 12px; font-weight: 600; margin: 0 0 6px; }
-    .hero h1 { margin: 0 0 8px; font-size: clamp(22px, 3.6vw, 32px); line-height: 1.2; font-weight: 800; }
-    .hero p { margin: 0; color: #E9D5FF; font-size: 13.5px; max-width: 640px; line-height: 1.6; }
+    /* Animated Cek Status CTA Button */
+    .btn-status-cta { position: relative; overflow: visible; display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 36px; padding: 6px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; font-family: inherit; cursor: pointer; border: 1px solid transparent; background: var(--navy); color: #FFFFFF; white-space: nowrap; transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s, box-shadow 0.2s; }
+    .btn-status-cta:hover { background: var(--navy-hover); transform: translateY(-1px); box-shadow: 0 6px 14px -4px rgba(74,29,122,0.38); }
+    .btn-status-cta:active { transform: scale(0.93); }
+    .btn-status-cta.is-active { background: #EA580C; box-shadow: 0 0 0 3px rgba(245,158,11,0.3); }
+    .btn-status-cta.is-active:hover { background: #C2410C; }
+    .btn-status-cta.is-pressed { animation: statusBtnPop 0.38s cubic-bezier(0.22, 1, 0.36, 1); }
+    .btn-status-cta.is-pressed::after { content: ''; position: absolute; inset: -2px; border-radius: 10px; border: 2px solid #F59E0B; pointer-events: none; animation: statusBtnRipple 0.45s ease-out forwards; }
+    .status-dot { width: 7px; height: 7px; border-radius: 999px; background: #FBBF24; flex-shrink: 0; transition: background-color 0.2s, transform 0.2s; }
+    .btn-status-cta.is-active .status-dot { background: #FFFFFF; animation: statusDotPulse 1.5s ease-in-out infinite; }
+    @keyframes statusBtnPop { 0% { transform: scale(1); } 35% { transform: scale(0.91); } 70% { transform: scale(1.05); } 100% { transform: scale(1); } }
+    @keyframes statusBtnRipple { 0% { opacity: 0.9; transform: scale(1); } 100% { opacity: 0; transform: scale(1.22, 1.48); } }
+    @keyframes statusDotPulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(1.35); } }
 
-    main { max-width: 1080px; margin: 24px auto; padding: 0 20px 32px; }
-    @media (max-width: 639px) { main { margin: 16px auto; padding: 0 14px 28px; } }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 26px 28px; box-shadow: 0 1px 2px rgba(45,15,79,0.04); }
-    @media (max-width: 639px) { .card { padding: 20px 18px; } }
-    .card-head { border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 22px; }
-    .card-head h2 { margin: 0; font-size: 20px; color: var(--navy); }
-    .card-head p { margin: 6px 0 0; font-size: 13px; color: var(--muted); line-height: 1.55; }
-    .form-sec-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 14px; }
+    .hero { background: linear-gradient(125deg, #2D0F4F 0%, #4A1D7A 60%, #6B21A8 100%); color: #fff; border-bottom: 2px solid #F59E0B; padding: 10px 18px; }
+    .hero.embed-compact { padding: 8px 18px; }
+    .hero-inner { max-width: 1080px; margin: 0 auto; display: flex; align-items: baseline; justify-content: space-between; gap: 4px 16px; flex-wrap: wrap; }
+    .hero-title-group { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .hero-kicker { color: #FBBF24; font-size: 11px; font-weight: 700; margin: 0; text-transform: uppercase; letter-spacing: 0.04em; }
+    .hero h1 { margin: 0; font-size: clamp(16px, 2.2vw, 20px); line-height: 1.25; font-weight: 800; }
+    .hero p.hero-sub { margin: 0; color: #E9D5FF; font-size: 12px; line-height: 1.4; }
+
+    main { max-width: 1080px; margin: 12px auto; padding: 0 18px 20px; }
+    @media (max-width: 639px) { main { margin: 10px auto; padding: 0 12px 20px; } }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px 22px; box-shadow: 0 1px 2px rgba(45,15,79,0.04); }
+    @media (max-width: 639px) { .card { padding: 16px 14px; } }
+    .card-head { border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px; display: flex; align-items: baseline; justify-content: space-between; gap: 6px 14px; flex-wrap: wrap; }
+    .card-head h2 { margin: 0; font-size: 17px; color: var(--navy); }
+    .card-head p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.45; }
+    .form-sec-head { display: flex; align-items: baseline; gap: 7px; margin-bottom: 10px; }
     .form-sec-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: var(--gold); }
-    .form-sec-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--navy); margin: 0; }
-    .form-divider { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
-    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 16px 20px; }
+    .form-sec-title { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--navy); margin: 0; }
+    .form-divider { border: 0; border-top: 1px solid var(--border); margin: 14px 0; }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 10px 16px; }
     @media (min-width: 640px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
 
-    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #1E1B2E; }
-    input, select, textarea { width: 100%; min-height: 44px; padding: 10px 13px; font-size: 14px; border: 1px solid #CBD5E1; border-radius: 8px; font-family: inherit; background: #fff; color: var(--text); transition: border-color 0.15s, box-shadow 0.15s; }
+    label { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 4px; color: #1E1B2E; }
+    input, select, textarea { width: 100%; min-height: 40px; padding: 8px 12px; font-size: 13.5px; border: 1px solid #CBD5E1; border-radius: 8px; font-family: inherit; background: #fff; color: var(--text); transition: border-color 0.15s, box-shadow 0.15s; }
     input:focus, select:focus, textarea:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 3px rgba(74,29,122,0.14); }
-    #nim-lookup-hint { font-size: 12px; margin-top: 6px; line-height: 1.45; }
+    #nim-lookup-hint { font-size: 11.5px; margin-top: 4px; line-height: 1.4; }
     #nim-lookup-hint:empty { display: none; }
-    .upload-zone { border: 1.5px dashed #C4B5FD; border-radius: 10px; padding: 16px; background: #FAF8FE; transition: border-color 0.15s, background-color 0.15s; }
+    .upload-zone { border: 1.5px dashed #C4B5FD; border-radius: 10px; padding: 10px 14px; background: #FAF8FE; transition: border-color 0.15s, background-color 0.15s; }
     .upload-zone:hover { border-color: var(--navy); }
-    .upload-zone input[type="file"] { border: 0; padding: 2px 0; min-height: auto; background: transparent; font-size: 13px; color: #334155; cursor: pointer; }
-    .upload-zone input[type="file"]::file-selector-button { margin-right: 12px; padding: 8px 14px; border-radius: 7px; border: 1px solid #D8CCF0; background: #FFFFFF; color: var(--navy); font-family: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; transition: background-color 0.15s, border-color 0.15s; }
+    .upload-zone input[type="file"] { border: 0; padding: 2px 0; min-height: auto; background: transparent; font-size: 12.5px; color: #334155; cursor: pointer; }
+    .upload-zone input[type="file"]::file-selector-button { margin-right: 10px; padding: 6px 12px; border-radius: 7px; border: 1px solid #D8CCF0; background: #FFFFFF; color: var(--navy); font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer; transition: background-color 0.15s, border-color 0.15s; }
     .upload-zone input[type="file"]::file-selector-button:hover { background: #F3E8FF; border-color: var(--navy); }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 20px; border-radius: 8px; font-size: 13.5px; font-weight: 600; cursor: pointer; border: 1px solid transparent; font-family: inherit; white-space: nowrap; text-decoration: none; transition: background-color 0.15s, border-color 0.15s; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 8px 18px; border-radius: 8px; font-size: 13.5px; font-weight: 600; cursor: pointer; border: 1px solid transparent; font-family: inherit; white-space: nowrap; text-decoration: none; transition: background-color 0.15s, border-color 0.15s, transform 0.12s; }
+    .btn:active { transform: scale(0.97); }
     .btn-primary { background: var(--navy); color: #fff; }
     .btn-primary:hover { background: var(--navy-hover); }
     .btn-outline { background: #fff; color: var(--navy); border-color: #D8CCF0; }
     .btn-outline:hover { border-color: var(--navy); background: #FAF5FF; }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
-    .alert { padding: 12px 14px; border-radius: 8px; font-size: 13px; margin-bottom: 16px; }
+    .alert { padding: 10px 14px; border-radius: 8px; font-size: 13px; margin-bottom: 12px; }
     .alert-err { background: #FEF2F2; color: #991B1B; border: 1px solid #FECACA; }
     .alert-ok { background: #F0FDF4; color: #166534; border: 1px solid #BBF7D0; }
-    .custom-box { background: var(--gold-soft); border: 1px solid rgba(245,158,11,0.55); border-radius: 8px; padding: 14px; }
+    .custom-box { background: var(--gold-soft); border: 1px solid rgba(245,158,11,0.55); border-radius: 8px; padding: 12px; }
     .st-disahkan { color: var(--green); font-weight: 700; }
     .st-diproses { color: var(--blue); font-weight: 700; }
     .st-menunggu { color: var(--amber); font-weight: 700; }
     .st-revisi { color: var(--red); font-weight: 700; }
 
-    .mobile-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 45; background: rgba(255,255,255,0.97); backdrop-filter: blur(8px); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(3, 1fr); height: 58px; }
+    .mobile-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 45; background: rgba(255,255,255,0.97); backdrop-filter: blur(8px); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(2, 1fr); height: 54px; }
     @media (min-width: 768px) { .mobile-nav { display: none; } }
-    .mobile-nav button { border: 0; background: none; font-size: 11px; font-weight: 600; color: var(--muted); cursor: pointer; white-space: nowrap; }
+    .mobile-nav button { border: 0; background: none; font-size: 12px; font-weight: 600; color: var(--muted); cursor: pointer; white-space: nowrap; }
     .mobile-nav button.active { color: var(--navy); border-top: 2.5px solid #F59E0B; }
 
-    .inline-guide { margin-top: 14px; padding: 16px 18px; background: #FAF8FE; border: 1px solid var(--border); border-radius: 10px; font-size: 13px; color: #334155; }
-    .inline-guide-title { font-weight: 700; color: var(--navy); margin-bottom: 8px; font-size: 13px; }
-    .inline-guide ul { margin: 0; padding-left: 18px; line-height: 1.65; }
-    .inline-guide li { margin-bottom: 5px; }
+    .inline-guide { margin-top: 10px; padding: 12px 14px; background: #FAF8FE; border: 1px solid var(--border); border-radius: 10px; font-size: 12.5px; color: #334155; }
+    .inline-guide-title { font-weight: 700; color: var(--navy); margin-bottom: 6px; font-size: 12.5px; }
+    .inline-guide ul { margin: 0; padding-left: 18px; line-height: 1.55; }
+    .inline-guide li { margin-bottom: 4px; }
     .inline-guide li:last-child { margin-bottom: 0; }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
     @media print { header, .hero, .mobile-nav, .no-print { display: none !important; } body { background: #fff; } }
@@ -102,24 +118,28 @@
   <header>
     <div class="header-inner">
       <button class="brand serif" onclick="handleMenuClick('ajukan')" aria-label="Beranda E-Pengesahan Universitas AMIKOM Yogyakarta">
-        <img alt="Universitas AMIKOM Yogyakarta" width="97" height="36" class="brand-logo js-amikom-logo" />
+        <img alt="Universitas AMIKOM Yogyakarta" width="81" height="30" class="brand-logo js-amikom-logo" />
         <span class="brand-sep" aria-hidden="true"></span>
         <span class="brand-title">E-Pengesahan</span>
       </button>
       <nav class="nav-desktop">
         <button class="nav-link active" id="nav-ajukan" onclick="handleMenuClick('ajukan')">Ajukan Pengesahan</button>
-        <button class="nav-link" id="nav-lacak" onclick="handleMenuClick('lacak')">Lacak Status</button>
         <button class="nav-link" id="nav-verifikasi" onclick="handleMenuClick('verifikasi')">Verifikasi QR</button>
       </nav>
-      <button class="btn btn-primary" style="min-height:38px;padding:7px 14px;font-size:13px" onclick="handleMenuClick('lacak')">Cek Status</button>
+      <button type="button" id="btn-cek-status" class="btn-status-cta" onclick="handleStatusButtonClick(this)">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Cek Status</span>
+      </button>
     </div>
   </header>
 
   <section class="hero" id="hero-banner">
     <div class="hero-inner">
-      <p class="hero-kicker" id="hero-inst">Portal Layanan Akademik Dekanat</p>
-      <h1 class="serif">Pengesahan Digital Dekan</h1>
-      <p>Ajukan pengesahan dokumen akademik secara daring, pantau progres berdasarkan NIM atau Nama, dan validasi keaslian QR Code resmi.</p>
+      <div class="hero-title-group">
+        <h1 class="serif">Pengesahan Digital Dekan</h1>
+        <span class="hero-kicker" id="hero-inst">Portal Layanan Akademik Dekanat</span>
+      </div>
+      <p class="hero-sub">Ajukan pengesahan dokumen daring &amp; validasi keaslian QR Code resmi.</p>
     </div>
   </section>
 
@@ -128,7 +148,7 @@
     <section id="view-ajukan" class="card">
       <div class="card-head">
         <h2 class="serif">Formulir Pengajuan Pengesahan</h2>
-        <p>Isi NIM terlebih dahulu untuk pengisian otomatis data mahasiswa yang pernah terdaftar, lalu unggah dokumen PDF.</p>
+        <p>Isi NIM terlebih dahulu untuk pengisian otomatis data mahasiswa yang pernah terdaftar.</p>
       </div>
       <div id="form-feedback"></div>
       <form id="submission-form" onsubmit="handleSubmitForm(event)">
@@ -160,11 +180,11 @@
               </select>
             </div>
           </div>
-          <div style="margin-top:16px">
+          <div style="margin-top:10px">
             <label for="f-kontak">Email Mahasiswa AMIKOM (@students.amikom.ac.id) *</label>
             <input id="f-kontak" name="email" type="email" autocomplete="email" required pattern="^[^\s@]+@students\.amikom\.ac\.id$" title="Wajib menggunakan email berdomain @students.amikom.ac.id" placeholder="nama@students.amikom.ac.id" />
-            <div id="email-hint" style="font-size:12px;color:var(--muted);margin-top:6px;line-height:1.5">
-              Wajib menggunakan email kampus berdomain <strong style="color:var(--navy)">@students.amikom.ac.id</strong>. Barcode QR Code (ACC) atau pemberitahuan penolakan akan dikirim ke email ini.
+            <div id="email-hint" style="font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.4">
+              Wajib menggunakan email <strong style="color:var(--navy)">@students.amikom.ac.id</strong> untuk pengiriman Barcode QR Code (ACC) atau notifikasi penolakan.
             </div>
           </div>
         </div>
@@ -181,22 +201,22 @@
             <select id="f-jenis" onchange="toggleCustomJenis()" required></select>
             <div id="jenis-guide-box" class="inline-guide hidden"></div>
           </div>
-          <div id="custom-jenis-wrap" class="custom-box hidden" style="margin-top:14px">
+          <div id="custom-jenis-wrap" class="custom-box hidden" style="margin-top:10px">
             <label for="f-jenis-lainnya">Tuliskan Jenis Pengesahan Lainnya *</label>
             <input id="f-jenis-lainnya" placeholder="Tuliskan jenis pengesahan Anda secara spesifik" />
           </div>
-          <div style="margin-top:16px">
+          <div style="margin-top:10px">
             <label for="f-file">Unggah Berkas Pengesahan (PDF saja, maks. 10 MB) *</label>
             <div class="upload-zone">
               <input id="f-file" type="file" accept=".pdf,application/pdf" required onchange="handleFilePicked(this)" />
-              <div id="f-file-info" style="font-size:12px;color:var(--muted);margin-top:8px;line-height:1.45">
+              <div id="f-file-info" style="font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.4">
                 Wajib mengunggah berkas dokumen dalam format PDF (.pdf, maks. 10 MB).
               </div>
             </div>
           </div>
         </div>
 
-        <div style="margin-top:24px;padding-top:18px;border-top:1px solid var(--border);display:flex;justify-content:flex-end">
+        <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);display:flex;justify-content:flex-end">
           <button type="submit" id="btn-submit" class="btn btn-primary">Unggah &amp; Kirim Pengajuan</button>
         </div>
       </form>
@@ -233,8 +253,7 @@
   </main>
 
   <nav class="mobile-nav">
-    <button class="active" id="mnav-ajukan" onclick="handleMenuClick('ajukan')">Ajukan</button>
-    <button id="mnav-lacak" onclick="handleMenuClick('lacak')">Lacak Status</button>
+    <button class="active" id="mnav-ajukan" onclick="handleMenuClick('ajukan')">Ajukan Pengesahan</button>
     <button id="mnav-verifikasi" onclick="handleMenuClick('verifikasi')">Verifikasi QR</button>
   </nav>
 
@@ -487,6 +506,19 @@
       switchTab(tab);
     }
 
+    function handleStatusButtonClick(btn) {
+      if (btn) {
+        btn.classList.remove('is-pressed');
+        void btn.offsetWidth;
+        btn.classList.add('is-pressed');
+        clearTimeout(btn._pressTimer);
+        btn._pressTimer = setTimeout(function () {
+          btn.classList.remove('is-pressed');
+        }, 460);
+      }
+      handleMenuClick('lacak');
+    }
+
     function switchTab(tab) {
       ['ajukan', 'lacak', 'verifikasi'].forEach(function (v) {
         var viewEl = document.getElementById('view-' + v);
@@ -496,6 +528,11 @@
         if (navEl) navEl.classList.toggle('active', v === tab);
         if (mnavEl) mnavEl.classList.toggle('active', v === tab);
       });
+      var statusBtn = document.getElementById('btn-cek-status');
+      if (statusBtn) {
+        statusBtn.classList.toggle('is-active', tab === 'lacak');
+        statusBtn.setAttribute('aria-pressed', tab === 'lacak' ? 'true' : 'false');
+      }
       if (tab === 'lacak') {
         var tq = document.getElementById('t-query');
         var tr = document.getElementById('track-results');
