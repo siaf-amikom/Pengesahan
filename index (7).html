@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Mahasiswa — E-Pengesahan Digital Dekan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #4A1D7A; --navy-hover: #3B1464; --gold: #EA580C; --gold-bright: #FBBF24; --gold-soft: #FFF7ED;
+      --bg: #F8F7FC; --surface: #FFFFFF; --text: #1E1B2E; --muted: #64748B; --border: #E5E0F0;
+      --green: #15803D; --blue: #1D4ED8; --amber: #D97706; --red: #B91C1C;
+    }
+    * { box-sizing: border-box; }
+    html, body { width: 100%; overflow-x: hidden; }
+    body { margin: 0; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--bg); color: var(--text); padding-bottom: 68px; }
+    @media (min-width: 768px) { body { padding-bottom: 0; } }
+    .serif { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; letter-spacing: -0.02em; }
+    .mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
+
+    header { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,0.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+    .header-inner { max-width: 1080px; margin: 0 auto; padding: 0 16px; height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--navy); font-size: 16px; cursor: pointer; border: 0; background: none; padding: 0; white-space: nowrap; flex-shrink: 0; }
+    .brand-logo { height: 36px; width: auto; display: block; object-fit: contain; flex-shrink: 0; }
+    .brand-sep { width: 1px; height: 22px; background: #DDD6FE; display: none; }
+    .brand-title { display: none; }
+    @media (min-width: 520px) { .brand-sep { display: inline-block; } .brand-title { display: inline; } }
+    .nav-desktop { display: none; gap: 22px; }
+    @media (min-width: 768px) { .nav-desktop { display: flex; } }
+    .nav-link { background: none; border: 0; font-size: 14px; font-weight: 500; color: var(--muted); cursor: pointer; padding: 17px 0; position: relative; font-family: inherit; white-space: nowrap; }
+    .nav-link.active { color: var(--navy); font-weight: 700; }
+    .nav-link.active::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2.5px; background: #F59E0B; }
+
+    .hero { background: linear-gradient(125deg, #2D0F4F 0%, #4A1D7A 60%, #6B21A8 100%); color: #fff; border-bottom: 3px solid #F59E0B; padding: 26px 16px; }
+    .hero.embed-compact { padding: 18px 16px; }
+    .hero-inner { max-width: 1080px; margin: 0 auto; }
+    .hero-kicker { color: #FBBF24; font-size: 12px; font-weight: 600; margin: 0 0 4px; }
+    .hero h1 { margin: 0 0 6px; font-size: clamp(21px, 3.6vw, 30px); line-height: 1.2; }
+    .hero p { margin: 0; color: #E9D5FF; font-size: 13px; max-width: 640px; line-height: 1.55; }
+
+    main { max-width: 1080px; margin: 20px auto; padding: 0 16px 28px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 640px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #1E1B2E; }
+    input, select, textarea { width: 100%; min-height: 44px; padding: 10px 12px; font-size: 14px; border: 1px solid #CBD5E1; border-radius: 8px; font-family: inherit; background: #fff; }
+    input:focus, select:focus, textarea:focus { outline: 2px solid rgba(74,29,122,0.18); border-color: var(--navy); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 18px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; border: 1px solid transparent; font-family: inherit; white-space: nowrap; text-decoration: none; }
+    .btn-primary { background: var(--navy); color: #fff; }
+    .btn-primary:hover { background: var(--navy-hover); }
+    .btn-outline { background: #fff; color: var(--navy); border-color: #D8CCF0; }
+    .btn-outline:hover { border-color: var(--navy); background: #FAF5FF; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .alert { padding: 12px 14px; border-radius: 8px; font-size: 13px; margin-bottom: 14px; }
+    .alert-err { background: #FEF2F2; color: #991B1B; border: 1px solid #FECACA; }
+    .alert-ok { background: #F0FDF4; color: #166534; border: 1px solid #BBF7D0; }
+    .custom-box { background: var(--gold-soft); border: 1px solid rgba(245,158,11,0.55); border-radius: 8px; padding: 14px; }
+    .st-disahkan { color: var(--green); font-weight: 700; }
+    .st-diproses { color: var(--blue); font-weight: 700; }
+    .st-menunggu { color: var(--amber); font-weight: 700; }
+    .st-revisi { color: var(--red); font-weight: 700; }
+
+    .mobile-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 45; background: rgba(255,255,255,0.97); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(3, 1fr); height: 58px; }
+    @media (min-width: 768px) { .mobile-nav { display: none; } }
+    .mobile-nav button { border: 0; background: none; font-size: 11px; font-weight: 600; color: var(--muted); cursor: pointer; white-space: nowrap; }
+    .mobile-nav button.active { color: var(--navy); border-top: 2.5px solid #F59E0B; }
+
+    .inline-guide { margin-top: 12px; padding: 14px 16px; background: #FAF8FE; border: 1px solid var(--border); border-radius: 10px; font-size: 13px; color: #334155; }
+    .inline-guide-title { font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    .inline-guide ul { margin: 0; padding-left: 18px; line-height: 1.6; }
+    .inline-guide li { margin-bottom: 4px; }
+    .inline-guide li:last-child { margin-bottom: 0; }
+    @media print { header, .hero, .mobile-nav, .no-print { display: none !important; } body { background: #fff; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <button class="brand serif" onclick="switchTab('ajukan')" aria-label="Beranda E-Pengesahan Universitas AMIKOM Yogyakarta">
+        <img alt="Universitas AMIKOM Yogyakarta" width="97" height="36" class="brand-logo js-amikom-logo" />
+        <span class="brand-sep" aria-hidden="true"></span>
+        <span class="brand-title">E-Pengesahan</span>
+      </button>
+      <nav class="nav-desktop">
+        <button class="nav-link active" id="nav-ajukan" onclick="switchTab('ajukan')">Ajukan Pengesahan</button>
+        <button class="nav-link" id="nav-lacak" onclick="switchTab('lacak')">Lacak Status</button>
+        <button class="nav-link" id="nav-verifikasi" onclick="switchTab('verifikasi')">Verifikasi QR</button>
+      </nav>
+      <button class="btn btn-primary" style="min-height:38px;padding:7px 14px" onclick="switchTab('lacak')">Cek Status</button>
+    </div>
+  </header>
+
+  <section class="hero" id="hero-banner">
+    <div class="hero-inner">
+      <p class="hero-kicker" id="hero-inst">Portal Layanan Akademik Dekanat</p>
+      <h1 class="serif">Pengesahan Digital Dekan</h1>
+      <p>Ajukan pengesahan dokumen akademik secara daring, pantau progres berdasarkan NIM atau Nama, dan validasi keaslian QR Code resmi.</p>
+    </div>
+  </section>
+
+  <main>
+    <!-- FORMULIR PENGAJUAN -->
+    <section id="view-ajukan" class="card">
+      <h2 class="serif" style="margin-top:0;color:var(--navy)">Formulir Pengajuan Pengesahan</h2>
+      <div id="form-feedback"></div>
+      <form id="submission-form" onsubmit="handleSubmitForm(event)">
+        <div class="grid-2">
+          <div>
+            <label for="f-nim">NIM (Format XX.XX.XXXX) *</label>
+            <input id="f-nim" class="mono" inputmode="numeric" required minlength="10" maxlength="10" pattern="\d{2}\.\d{2}\.\d{4}" title="Format NIM wajib XX.XX.XXXX (contoh: 22.11.4567)" placeholder="Contoh: 22.11.4567" oninput="handleNimInput(this)" />
+            <div id="nim-lookup-hint" style="font-size:12px;margin-top:5px;min-height:16px"></div>
+          </div>
+          <div><label for="f-nama">Nama Lengkap Mahasiswa *</label><input id="f-nama" required minlength="3" placeholder="Sesuai KTM" /></div>
+          <div>
+            <label for="f-fakultas">Fakultas *</label>
+            <select id="f-fakultas" onchange="updateProdiOptions()" required>
+              <option value="" selected disabled>-- Pilih Fakultas --</option>
+              <option value="Fakultas Ilmu Komputer">Fakultas Ilmu Komputer</option>
+              <option value="Fakultas Ekonomi dan Sosial">Fakultas Ekonomi dan Sosial</option>
+              <option value="Fakultas Sains dan Teknologi">Fakultas Sains dan Teknologi</option>
+            </select>
+          </div>
+          <div>
+            <label for="f-prodi">Program Studi *</label>
+            <select id="f-prodi" required disabled>
+              <option value="" selected disabled>-- Pilih Fakultas Terlebih Dahulu --</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-top:16px">
+          <label for="f-kontak">Email Mahasiswa AMIKOM (@students.amikom.ac.id) *</label>
+          <input id="f-kontak" name="email" type="email" autocomplete="email" required pattern="^[^\s@]+@students\.amikom\.ac\.id$" title="Wajib menggunakan email berdomain @students.amikom.ac.id" placeholder="nama@students.amikom.ac.id" />
+          <div id="email-hint" style="font-size:12px;color:var(--muted);margin-top:5px">
+            Wajib menggunakan email kampus berdomain <strong style="color:var(--navy)">@students.amikom.ac.id</strong>. Barcode QR Code (ACC) atau pemberitahuan penolakan akan dikirim ke email ini.
+          </div>
+        </div>
+        <div style="margin-top:16px">
+          <label for="f-jenis">Jenis Pengesahan *</label>
+          <select id="f-jenis" onchange="toggleCustomJenis()" required></select>
+          <div id="jenis-guide-box" class="inline-guide hidden"></div>
+        </div>
+        <div id="custom-jenis-wrap" class="custom-box hidden" style="margin-top:12px">
+          <label for="f-jenis-lainnya">Tuliskan Jenis Pengesahan Lainnya *</label>
+          <input id="f-jenis-lainnya" placeholder="Tuliskan jenis pengesahan Anda secara spesifik" />
+        </div>
+        <div style="margin-top:16px">
+          <label for="f-file">Unggah Berkas Pengesahan (PDF saja, maks. 10 MB) *</label>
+          <div style="border:1.5px dashed #C4B5FD;border-radius:10px;padding:14px;background:#FAF8FE">
+            <input id="f-file" type="file" accept=".pdf,application/pdf" required onchange="handleFilePicked(this)" style="border:0;padding:4px 0;min-height:auto;background:transparent" />
+            <div id="f-file-info" style="font-size:12px;color:var(--muted);margin-top:6px">
+              Wajib mengunggah berkas dokumen dalam format PDF (.pdf, maks. 10 MB).
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:20px;display:flex;justify-content:flex-end">
+          <button type="submit" id="btn-submit" class="btn btn-primary">Unggah &amp; Kirim Pengajuan</button>
+        </div>
+      </form>
+      <div id="receipt-box" class="hidden"></div>
+    </section>
+
+    <!-- LACAK STATUS -->
+    <section id="view-lacak" class="hidden">
+      <div class="card" style="margin-bottom:16px">
+        <h2 class="serif" style="margin-top:0;color:var(--navy)">Lacak Status Pengajuan</h2>
+        <p style="margin:0 0 14px;font-size:13px;color:var(--muted)">Masukkan NIM, Nama Lengkap, atau Kode Registrasi lalu klik <strong>Cari Status</strong> untuk melihat hasil pengajuan Anda.</p>
+        <form onsubmit="handleTrack(event)" style="display:grid;gap:12px">
+          <div class="grid-2">
+            <input id="t-query" required minlength="2" placeholder="Masukkan NIM, Nama Mahasiswa, atau Kode (misal FIK.PD-22114567-001)" oninput="if(!this.value.trim())document.getElementById('track-results').innerHTML=''" />
+            <select id="t-jenis"><option value="SEMUA">Semua Jenis Pengesahan</option></select>
+          </div>
+          <div><button type="submit" id="btn-track" class="btn btn-primary">Cari Status</button></div>
+        </form>
+      </div>
+      <div id="track-results"></div>
+    </section>
+
+    <!-- VERIFIKASI QR -->
+    <section id="view-verifikasi" class="hidden">
+      <div class="card no-print" style="margin-bottom:16px">
+        <h2 class="serif" style="margin-top:0;color:var(--navy)">Verifikasi Keaslian Pengesahan Digital</h2>
+        <form onsubmit="handleVerify(event)" style="display:flex;gap:10px;flex-wrap:wrap">
+          <input id="v-kode" style="flex:1;min-width:220px" class="mono" placeholder="Masukkan Token VRF-... atau Kode (misal FIK.PD-22114567-001)" required />
+          <button type="submit" class="btn btn-primary">Verifikasi Dokumen</button>
+        </form>
+      </div>
+      <div id="verify-result"></div>
+    </section>
+  </main>
+
+  <nav class="mobile-nav">
+    <button class="active" id="mnav-ajukan" onclick="switchTab('ajukan')">Ajukan</button>
+    <button id="mnav-lacak" onclick="switchTab('lacak')">Lacak Status</button>
+    <button id="mnav-verifikasi" onclick="switchTab('verifikasi')">Verifikasi QR</button>
+  </nav>
+
+  
+  <script>
+    function stripWrappingQuotes(v) {
+      var s = String(v == null ? '' : v).trim();
+      while (s.length >= 2 && ((s.charAt(0) === '"' && s.charAt(s.length - 1) === '"') || (s.charAt(0) === "'" && s.charAt(s.length - 1) === "'"))) {
+        s = s.slice(1, -1).trim();
+      }
+      return s;
+    }
+    const IS_APPS_SCRIPT = false;
+    const API_BASE = "https://script.google.com/macros/s/AKfycbw8F3s7xG-ZjafWtHnY9Zo5isv18iBPDM1Sj5WnaBftddWgMhNY7ljOPrVLscIIVuqKpw/exec";
+    const INITIAL_VERIFY = stripWrappingQuotes(new URLSearchParams(window.location.search).get('verify') || '');
+    const IS_EMBED = new URLSearchParams(window.location.search).get('embed') === '1' || window.self !== window.top;
+    const WEB_APP_URL = window.location.origin + window.location.pathname;
+    const DETECTED_USER_EMAIL = '';
+    
+    var _AMIKOM_LOGO_B64 = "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";
+    var _AMIKOM_LOGO_RESOLVED = '';
+    function getAmikomLogoSrc() {
+      if (_AMIKOM_LOGO_RESOLVED) return _AMIKOM_LOGO_RESOLVED;
+      var dataUri = 'data:image/png;base64,' + _AMIKOM_LOGO_B64;
+      try {
+        var bin = atob(_AMIKOM_LOGO_B64);
+        var bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        var blob = new Blob([bytes], { type: 'image/png' });
+        if (typeof URL !== 'undefined' && URL.createObjectURL) {
+          _AMIKOM_LOGO_RESOLVED = URL.createObjectURL(blob);
+          return _AMIKOM_LOGO_RESOLVED;
+        }
+      } catch (_e) {}
+      _AMIKOM_LOGO_RESOLVED = dataUri;
+      return _AMIKOM_LOGO_RESOLVED;
+    }
+    function hydrateAmikomLogos() {
+      var fallbackDataUri = 'data:image/png;base64,' + _AMIKOM_LOGO_B64;
+      var primarySrc = getAmikomLogoSrc();
+      var imgs = document.querySelectorAll('img.js-amikom-logo');
+      for (var i = 0; i < imgs.length; i++) {
+        (function (img) {
+          img.onerror = function () {
+            if (img.getAttribute('data-fb-used') === '1') return;
+            img.setAttribute('data-fb-used', '1');
+            img.src = fallbackDataUri;
+          };
+          if (!img.getAttribute('src') || img.getAttribute('src') !== primarySrc) {
+            img.src = primarySrc;
+          }
+        })(imgs[i]);
+      }
+    }
+    hydrateAmikomLogos();
+    const JENIS_LAINNYA = 'Lainnya — Isi Sendiri';
+    const DEFAULT_JENIS = [
+      'Pengesahan Lembar Skripsi dan Tugas Akhir',
+      'Pengesahan Thesis',
+      'Pengesahan Lembar Pengunduran Diri',
+      'Pengesahan Lembar Laporan Magang',
+      'Pengesahan Lembar Cuti',
+      'Pengesahan Lembar Surat Pernyataan',
+      'Pengesahan Lembar KRS Manual',
+      JENIS_LAINNYA
+    ];
+    let PRODI_MAP = {
+      'Fakultas Ilmu Komputer': [
+        'D3 Manajemen Informasi',
+        'D3 Teknik Informatika',
+        'S1 Informatika',
+        'S1 Sistem Informasi',
+        'S1 Teknologi Informasi',
+        'S1 Teknik Komputer',
+        'S2 Informatika',
+        'S2 PJJ Informatika',
+        'S3 Informatika'
+      ],
+      'Fakultas Ekonomi dan Sosial': [
+        'S1 Akuntansi',
+        'S1 Ekonomi',
+        'S1 Hubungan Internasional',
+        'S1 Ilmu Pemerintahan',
+        'S1 Ilmu Komunikasi',
+        'S1 Kewirausahaan'
+      ],
+      'Fakultas Sains dan Teknologi': [
+        'S1 Arsitektur',
+        'S1 Geografi',
+        'S1 Perencanaan Wilayah dan Kota'
+      ]
+    };
+
+    function esc(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+    function safeUrl(u) { const t = String(u || '').trim(); return (/^https?:\/\//i.test(t) || /^\/api\/uploads\/[A-Za-z0-9._-]+$/.test(t)) ? t : ''; }
+    function formatNimInput(raw) {
+      var d = String(raw || '').replace(/\D/g, '').slice(0, 8);
+      if (d.length <= 2) return d;
+      if (d.length <= 4) return d.slice(0, 2) + '.' + d.slice(2);
+      return d.slice(0, 2) + '.' + d.slice(2, 4) + '.' + d.slice(4);
+    }
+    function fmtDate(iso) { if (!iso) return '—'; const d = new Date(iso); return isNaN(d.getTime()) ? esc(iso) : d.toLocaleDateString('id-ID', { day:'2-digit', month:'short', year:'numeric' }); }
+    function statusClass(st) { return st === 'ACC' ? 'st-disahkan' : st === 'Ditolak' ? 'st-revisi' : 'st-menunggu'; }
+    function statusLabel(st) { return st === 'ACC' ? 'ACC (Disahkan)' : st === 'Ditolak' ? 'Ditolak' : 'Menunggu Eksekusi'; }
+
+    // Unified Transport (works inside Google Apps Script OR standalone HTML/iframe via fetch)
+    function callPublicApi(method, args) {
+      return new Promise(function (resolve, reject) {
+        if (IS_APPS_SCRIPT) {
+          var runner = google.script.run.withSuccessHandler(resolve).withFailureHandler(reject);
+          if (method === 'config') runner.apiGetPublicConfig();
+          else if (method === 'submit') runner.apiPublicSubmit(args);
+          else if (method === 'track') runner.apiPublicTrack(args.q, args.jenis);
+          else if (method === 'lookupNim') runner.apiPublicLookupNim(args.nim);
+          else if (method === 'verify') runner.apiPublicVerify(args.kode);
+          return;
+        }
+        var IS_GAS_API = /script\.google\.com\/(?:a\/macros\/[^/]+\/)?macros\/s\//i.test(API_BASE);
+        var url = '';
+        var opts = { method: 'GET', redirect: 'follow' };
+        if (IS_GAS_API) {
+          if (method === 'config') {
+            url = API_BASE + '?action=config';
+          } else if (method === 'submit') {
+            url = API_BASE;
+            opts = {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({ action: 'public_submit', data: args }),
+              redirect: 'follow'
+            };
+          } else if (method === 'track') {
+            var gp = new URLSearchParams({ action: 'track', q: args.q || '' });
+            if (args.jenis && args.jenis !== 'SEMUA') gp.set('jenis', args.jenis);
+            url = API_BASE + '?' + gp.toString();
+          } else if (method === 'lookupNim') {
+            url = API_BASE + '?action=lookup_nim&nim=' + encodeURIComponent(args.nim || '');
+          } else if (method === 'verify') {
+            url = API_BASE + '?action=verify&kode=' + encodeURIComponent(args.kode || '');
+          }
+          fetch(url, opts)
+            .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+            .then(function (res) {
+              if (!res.ok || (res.d && res.d.ok === false)) {
+                return reject(new Error((res.d && res.d.error) || 'Permintaan ke server gagal.'));
+              }
+              if (method === 'config') return resolve(res.d.config || {});
+              if (method === 'submit') return resolve(res.d.submission);
+              if (method === 'track') return resolve(res.d.results || []);
+              if (method === 'lookupNim') return resolve({ found: Boolean(res.d.found), profile: res.d.profile || null });
+              if (method === 'verify') return resolve(res.d.result || {});
+              return resolve(res.d);
+            })
+            .catch(reject);
+          return;
+        }
+        if (method === 'config') {
+          url = API_BASE + '/api/public/institution';
+        } else if (method === 'submit') {
+          url = API_BASE + '/api/public/submissions';
+          opts = { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(args) };
+        } else if (method === 'track') {
+          var p = new URLSearchParams({ q: args.q });
+          if (args.jenis && args.jenis !== 'SEMUA') p.set('jenis', args.jenis);
+          url = API_BASE + '/api/public/track?' + p.toString();
+        } else if (method === 'lookupNim') {
+          url = API_BASE + '/api/public/lookup-nim?nim=' + encodeURIComponent(args.nim || '');
+        } else if (method === 'verify') {
+          url = API_BASE + '/api/public/verify/' + encodeURIComponent(args.kode);
+        }
+        fetch(url, opts)
+          .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+          .then(function (res) {
+            if (!res.ok) return reject(new Error(res.d.error || 'Permintaan gagal.'));
+            if (method === 'submit') return resolve(res.d.submission);
+            if (method === 'track') return resolve(res.d.results || []);
+            return resolve(res.d);
+          })
+          .catch(reject);
+      });
+    }
+
+    const JENIS_REQUIREMENTS = {
+      'Pengesahan Lembar Skripsi dan Tugas Akhir': [
+        'Lembar pengesahan wajib sudah disahkan oleh dewan penguji dan pembimbing, dengan pengesahan wajib tanda tangan basah.',
+        'Lembar pengesahan yang sudah ditandatangani basah silakan dipindai dengan rapi.',
+        'Pastikan nama, gelar, dan NIK Dekan sudah sesuai.'
+      ],
+      'Pengesahan Thesis': [
+        'Lembar pengesahan wajib sudah disahkan dan tempelkan barcode dewan penguji dan pembimbing dari sintesa ke lembar pengesahan sesuai Nama.',
+        'Pastikan nama, gelar, dan NIK Dekan sudah sesuai.'
+      ],
+      'Pengesahan Lembar KRS Manual': [
+        'Lembar pengesahan KRS Manual diunggah secara terpisah dengan surat pernyataan.',
+        'Lembar pengesahan KRS Manual harus sudah disahkan atau ditandatangani basah oleh Dosen Wali dan Kaprodi.',
+        'Lembar pengesahan dengan tanda tangan basah silakan dipindai dengan rapi dan diunggah saat pengajuan.',
+        'Lembar pengesahan dengan QR Code yang telah terverifikasi ditempel dengan rapi, tidak buram, dan menyesuaikan ruang lembar pengesahan.'
+      ],
+      'Pengesahan Lembar Surat Pernyataan': [
+        'Lembar surat pernyataan ditandatangani sendiri di atas meterai.',
+        'Lembar pengesahan dengan tanda tangan basah silakan dipindai dengan rapi dan diunggah saat pengajuan.',
+        'Lembar pengesahan dengan QR Code yang telah terverifikasi ditempel dengan rapi, tidak buram, dan menyesuaikan ruang lembar pengesahan.'
+      ],
+      'Pengesahan Lembar Cuti': [
+        'Lembar pengesahan cuti wajib disahkan atau ditandatangani basah oleh diri sendiri, wali, Dosen Wali, dan Kaprodi.',
+        'Lembar pengesahan dengan tanda tangan basah silakan dipindai dengan rapi dan diunggah saat pengajuan.',
+        'Lembar pengesahan dengan QR Code yang telah terverifikasi ditempel dengan rapi, tidak buram, dan menyesuaikan ruang lembar pengesahan.'
+      ],
+      'Pengesahan Lembar Laporan Magang': [
+        'Lembar pengesahan laporan magang wajib disahkan atau ditandatangani basah oleh dosen pembimbing magang.',
+        'Lembar pengesahan dengan tanda tangan basah silakan dipindai dengan rapi dan diunggah saat pengajuan.',
+        'Lembar pengesahan dengan QR Code yang telah terverifikasi ditempel dengan rapi, tidak buram, dan menyesuaikan ruang lembar pengesahan.'
+      ],
+      'Pengesahan Lembar Pengunduran Diri': [
+        'Lembar surat pengunduran diri ditandatangani oleh mahasiswa, wali, Dosen Wali, dan Kaprodi.',
+        'Lembar pengesahan dengan tanda tangan basah silakan dipindai dengan rapi dan diunggah saat pengajuan.',
+        'Lembar pengesahan dengan QR Code yang telah terverifikasi ditempel dengan rapi, tidak buram, dan menyesuaikan ruang lembar pengesahan.'
+      ]
+    };
+
+    function switchTab(tab) {
+      ['ajukan', 'lacak', 'verifikasi'].forEach(function (v) {
+        var viewEl = document.getElementById('view-' + v);
+        var navEl = document.getElementById('nav-' + v);
+        var mnavEl = document.getElementById('mnav-' + v);
+        if (viewEl) viewEl.classList.toggle('hidden', v !== tab);
+        if (navEl) navEl.classList.toggle('active', v === tab);
+        if (mnavEl) mnavEl.classList.toggle('active', v === tab);
+      });
+      if (tab === 'lacak') {
+        var tq = document.getElementById('t-query');
+        var tr = document.getElementById('track-results');
+        if (tq) tq.value = '';
+        if (tr) tr.innerHTML = '';
+      }
+    }
+
+    function updateProdiOptions(preferredProdi) {
+      var fkEl = document.getElementById('f-fakultas');
+      var prEl = document.getElementById('f-prodi');
+      if (!fkEl || !prEl) return;
+      var fk = (fkEl.value || '').trim();
+      var list = (fk && PRODI_MAP[fk]) ? PRODI_MAP[fk] : [];
+      prEl.innerHTML = '';
+      var placeholder = document.createElement('option');
+      placeholder.value = '';
+      placeholder.disabled = true;
+      placeholder.selected = true;
+      placeholder.textContent = fk ? '-- Pilih Program Studi --' : '-- Pilih Fakultas Terlebih Dahulu --';
+      prEl.appendChild(placeholder);
+      list.forEach(function (p) {
+        prEl.add(new Option(p, p));
+      });
+      prEl.disabled = !fk || list.length === 0;
+      if (preferredProdi && list.indexOf(preferredProdi) !== -1) {
+        prEl.value = preferredProdi;
+      }
+    }
+
+    var _nimLookupTimer = null;
+    var _nimLookupSeq = 0;
+
+    function setNimLookupHint(msg, color) {
+      var el = document.getElementById('nim-lookup-hint');
+      if (!el) return;
+      el.textContent = msg || '';
+      el.style.color = color || 'var(--muted)';
+    }
+
+    function matchCanonicalProdiClient(rawProdi, fakultas) {
+      var list = (fakultas && PRODI_MAP[fakultas]) ? PRODI_MAP[fakultas] : [];
+      var clean = String(rawProdi || '').trim();
+      if (!clean) return '';
+      var lower = clean.toLowerCase();
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].toLowerCase() === lower) return list[i];
+      }
+      for (var j = 0; j < list.length; j++) {
+        if (list[j].toLowerCase() === 's1 ' + lower) return list[j];
+      }
+      for (var k = 0; k < list.length; k++) {
+        var stripped = list[k].toLowerCase().replace(/^(d3|s1|s2|s3)\s+/i, '');
+        if (stripped === lower) return list[k];
+      }
+      for (var m = 0; m < list.length; m++) {
+        if (list[m].toLowerCase().indexOf(lower) !== -1) return list[m];
+      }
+      return '';
+    }
+
+    var _nimAutofilled = false;
+
+    function clearNimProfileFields() {
+      var namaEl = document.getElementById('f-nama');
+      var fkEl = document.getElementById('f-fakultas');
+      var emailEl = document.getElementById('f-kontak');
+      if (namaEl) namaEl.value = '';
+      if (fkEl) {
+        fkEl.value = '';
+        updateProdiOptions('');
+      }
+      if (emailEl) emailEl.value = '';
+    }
+
+    function applyNimProfileToForm(profile) {
+      if (!profile) return;
+      _nimAutofilled = true;
+      var namaEl = document.getElementById('f-nama');
+      var fkEl = document.getElementById('f-fakultas');
+      var emailEl = document.getElementById('f-kontak');
+      if (namaEl && profile.namaMahasiswa) {
+        namaEl.value = String(profile.namaMahasiswa).trim();
+      }
+      if (fkEl && profile.fakultas && PRODI_MAP[profile.fakultas]) {
+        fkEl.value = profile.fakultas;
+        updateProdiOptions(matchCanonicalProdiClient(profile.programStudi || '', profile.fakultas));
+      }
+      if (emailEl && profile.kontak && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i.test(String(profile.kontak).trim())) {
+        emailEl.value = String(profile.kontak).trim().toLowerCase();
+      }
+    }
+
+    function saveLocalNimProfile(nim, profile) {
+      try {
+        var raw = localStorage.getItem('epg_nim_profiles');
+        var map = raw ? JSON.parse(raw) : {};
+        map[nim] = profile;
+        var keys = Object.keys(map);
+        if (keys.length > 10) delete map[keys[0]];
+        localStorage.setItem('epg_nim_profiles', JSON.stringify(map));
+      } catch (_) {}
+    }
+
+    function getLocalNimProfile(nim) {
+      try {
+        var raw = localStorage.getItem('epg_nim_profiles');
+        if (!raw) return null;
+        var map = JSON.parse(raw);
+        return (map && map[nim]) ? map[nim] : null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function handleNimInput(inputEl) {
+      if (!inputEl) return;
+      inputEl.value = formatNimInput(inputEl.value);
+      var cleanNim = inputEl.value.trim();
+      if (_nimLookupTimer) {
+        clearTimeout(_nimLookupTimer);
+        _nimLookupTimer = null;
+      }
+      if (!cleanNim) {
+        _nimLookupSeq++;
+        _nimAutofilled = false;
+        clearNimProfileFields();
+        setNimLookupHint('', '');
+        return;
+      }
+      if (!/^\d{2}\.\d{2}\.\d{4}$/.test(cleanNim)) {
+        _nimLookupSeq++;
+        if (_nimAutofilled) {
+          _nimAutofilled = false;
+          clearNimProfileFields();
+        }
+        setNimLookupHint('', '');
+        return;
+      }
+
+      var localHit = getLocalNimProfile(cleanNim);
+      if (localHit) {
+        applyNimProfileToForm(localHit);
+        setNimLookupHint('Data ditemukan & diisi otomatis — tetap bisa Anda edit bila perlu.', 'var(--green)');
+      } else {
+        setNimLookupHint('Mencari riwayat data mahasiswa...', 'var(--navy)');
+      }
+
+      var seq = ++_nimLookupSeq;
+      _nimLookupTimer = setTimeout(function () {
+        callPublicApi('lookupNim', { nim: cleanNim }).then(function (res) {
+          if (seq !== _nimLookupSeq) return;
+          if (res && res.found && res.profile) {
+            applyNimProfileToForm(res.profile);
+            setNimLookupHint('Data ditemukan & diisi otomatis — tetap bisa Anda edit bila perlu.', 'var(--green)');
+          } else if (!localHit) {
+            if (_nimAutofilled) {
+              _nimAutofilled = false;
+              clearNimProfileFields();
+            }
+            setNimLookupHint('NIM belum tercatat sebelumnya — silakan lengkapi data di bawah.', 'var(--muted)');
+          }
+        }).catch(function () {
+          if (seq === _nimLookupSeq && !localHit) {
+            setNimLookupHint('', '');
+          }
+        });
+      }, 220);
+    }
+
+    function renderJenisGuide(selectedJenis) {
+      var box = document.getElementById('jenis-guide-box');
+      if (!box) return;
+      var rules = selectedJenis ? JENIS_REQUIREMENTS[selectedJenis] : null;
+      if (!rules || !rules.length) {
+        box.classList.add('hidden');
+        box.innerHTML = '';
+        return;
+      }
+      box.innerHTML =
+        '<div class="inline-guide-title">Ketentuan Berkas — ' + esc(selectedJenis) + '</div>' +
+        '<ul>' + rules.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul>';
+      box.classList.remove('hidden');
+    }
+
+    function toggleCustomJenis() {
+      var val = document.getElementById('f-jenis').value;
+      var show = val === JENIS_LAINNYA;
+      document.getElementById('custom-jenis-wrap').classList.toggle('hidden', !show);
+      document.getElementById('f-jenis-lainnya').required = show;
+      renderJenisGuide(val);
+    }
+
+    function isPdfFile(file) {
+      if (!file) return false;
+      var mime = String(file.type || '').toLowerCase();
+      var name = String(file.name || '').toLowerCase();
+      return mime === 'application/pdf' || name.slice(-4) === '.pdf';
+    }
+
+    function handleFilePicked(input) {
+      var info = document.getElementById('f-file-info');
+      var file = input.files && input.files[0];
+      if (!file) {
+        info.textContent = 'Wajib mengunggah berkas dokumen dalam format PDF (.pdf, maks. 10 MB).';
+        info.style.color = 'var(--muted)';
+        return;
+      }
+      if (!isPdfFile(file)) {
+        info.textContent = 'Format file tidak didukung. Hanya berkas PDF (.pdf) yang diperbolehkan.';
+        info.style.color = 'var(--red)';
+        input.value = '';
+        return;
+      }
+      if (file.size > 10 * 1024 * 1024) {
+        info.textContent = 'Ukuran file terlalu besar (' + (file.size / 1024 / 1024).toFixed(2) + ' MB). Maksimal 10 MB.';
+        info.style.color = 'var(--red)';
+        input.value = '';
+        return;
+      }
+      info.textContent = 'File PDF dipilih: ' + file.name + ' (' + (file.size / 1024).toFixed(0) + ' KB) — siap diunggah.';
+      info.style.color = 'var(--green)';
+    }
+
+    function readFileAsBase64(file) {
+      return new Promise(function (resolve, reject) {
+        var reader = new FileReader();
+        reader.onload = function () {
+          var result = String(reader.result || '');
+          var base64 = result.indexOf(',') !== -1 ? result.split(',').pop() : result;
+          resolve({
+            fileName: file.name,
+            mimeType: file.type || '',
+            base64Data: base64
+          });
+        };
+        reader.onerror = function () { reject(new Error('Gagal membaca file berkas.')); };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function isStudentAmikomEmail(email) {
+      return /^[^\s@]+@students\.amikom\.ac\.id$/i.test(String(email || '').trim());
+    }
+
+    function applyAutoEmail(email, fromGoogleSession) {
+      var input = document.getElementById('f-kontak');
+      var hint = document.getElementById('email-hint');
+      var cleanEmail = stripWrappingQuotes(email).toLowerCase();
+      if (!input || !isStudentAmikomEmail(cleanEmail)) return;
+      var currentClean = stripWrappingQuotes(input.value).toLowerCase();
+      if (!isStudentAmikomEmail(currentClean)) {
+        input.value = cleanEmail;
+      } else if (input.value !== currentClean) {
+        input.value = currentClean;
+      }
+      if (fromGoogleSession && hint) {
+        hint.textContent = 'Email @students.amikom.ac.id terdeteksi otomatis dari akun Google Anda. Barcode ACC atau pemberitahuan penolakan akan dikirim ke email ini.';
+        hint.style.color = 'var(--green)';
+      }
+    }
+
+    function handleSubmitForm(e) {
+      e.preventDefault();
+      var fakVal = (document.getElementById('f-fakultas').value || '').trim();
+      if (!fakVal) {
+        document.getElementById('form-feedback').innerHTML = '<div class="alert alert-err">Silakan pilih Fakultas terlebih dahulu.</div>';
+        return;
+      }
+      var prodiVal = (document.getElementById('f-prodi').value || '').trim();
+      if (!prodiVal) {
+        document.getElementById('form-feedback').innerHTML = '<div class="alert alert-err">Silakan pilih Program Studi sesuai Fakultas terlebih dahulu.</div>';
+        return;
+      }
+      var jenisVal = (document.getElementById('f-jenis').value || '').trim();
+      if (!jenisVal) {
+        document.getElementById('form-feedback').innerHTML = '<div class="alert alert-err">Silakan pilih Jenis Pengesahan terlebih dahulu.</div>';
+        return;
+      }
+      var emailVal = (document.getElementById('f-kontak').value || '').trim().toLowerCase();
+      if (!isStudentAmikomEmail(emailVal)) {
+        document.getElementById('form-feedback').innerHTML = '<div class="alert alert-err">Pengajuan mahasiswa wajib menggunakan email kampus berdomain <strong>@students.amikom.ac.id</strong> (contoh: nama@students.amikom.ac.id).</div>';
+        return;
+      }
+      var fileInput = document.getElementById('f-file');
+      var file = fileInput.files && fileInput.files[0];
+      if (!file) {
+        document.getElementById('form-feedback').innerHTML = '<div class="alert alert-err">Berkas dokumen PDF wajib dipilih dan diunggah terlebih dahulu.</div>';
+        return;
+      }
+      if (!isPdfFile(file)) {
+        document.getElementById('form-feedback').innerHTML = '<div class="alert alert-err">Format berkas tidak valid. Hanya file PDF (.pdf) yang diperbolehkan.</div>';
+        return;
+      }
+      if (file.size > 10 * 1024 * 1024) {
+        document.getElementById('form-feedback').innerHTML = '<div class="alert alert-err">Ukuran berkas PDF melebihi batas maksimal 10 MB.</div>';
+        return;
+      }
+
+      var nimVal = formatNimInput(document.getElementById('f-nim').value);
+      if (!/^\d{2}\.\d{2}\.\d{4}$/.test(nimVal)) {
+        document.getElementById('form-feedback').innerHTML = '<div class="alert alert-err">Format NIM wajib XX.XX.XXXX (contoh: 22.11.4567).</div>';
+        return;
+      }
+
+      try {
+        if (emailVal) localStorage.setItem('epg_student_email', emailVal);
+        saveLocalNimProfile(nimVal, {
+          namaMahasiswa: (document.getElementById('f-nama').value || '').trim(),
+          fakultas: fakVal,
+          programStudi: prodiVal,
+          kontak: emailVal
+        });
+      } catch (_) {}
+
+      var btn = document.getElementById('btn-submit');
+      btn.disabled = true; btn.textContent = 'Mengunggah Berkas & Mengirim...';
+      document.getElementById('form-feedback').innerHTML = '';
+
+      readFileAsBase64(file).then(function (fileUpload) {
+        return callPublicApi('submit', {
+          namaMahasiswa: document.getElementById('f-nama').value,
+          nim: nimVal,
+          fakultas: fakVal,
+          programStudi: document.getElementById('f-prodi').value,
+          kontak: emailVal,
+          jenisKategori: document.getElementById('f-jenis').value,
+          jenisLainnya: document.getElementById('f-jenis-lainnya').value,
+          judulDokumen: '',
+          fileUpload: fileUpload,
+          keteranganMahasiswa: ''
+        });
+      }).then(function (res) {
+        btn.disabled = false; btn.textContent = 'Unggah & Kirim Pengajuan';
+        document.getElementById('submission-form').classList.add('hidden');
+        var box = document.getElementById('receipt-box');
+        box.classList.remove('hidden');
+        box.innerHTML =
+          '<div class="alert alert-ok"><strong>Pengajuan &amp; Berkas PDF Berhasil Diterima!</strong> Barcode QR Code (jika ACC) atau pemberitahuan penolakan akan dikirim langsung ke email Anda.</div>' +
+          '<p class="mono" style="font-size:24px;font-weight:700;color:var(--navy);margin:8px 0">' + esc(res.kodeRegistrasi) + '</p>' +
+          '<p style="font-size:14px"><strong>' + esc(res.namaMahasiswa) + '</strong> (' + esc(res.nim) + ') — ' + esc(res.fakultas) + '<br/>' + esc(res.jenisPengesahan) + '</p>' +
+          '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">' +
+            '<button class="btn btn-primary" onclick="switchTab(\'lacak\')">Ke Halaman Lacak Status</button>' +
+            '<button class="btn btn-outline" onclick="resetForm()">Ajukan Dokumen Lain</button>' +
+          '</div>';
+      }).catch(function (err) {
+        btn.disabled = false; btn.textContent = 'Unggah & Kirim Pengajuan';
+        document.getElementById('form-feedback').innerHTML = '<div class="alert alert-err">' + esc(err.message || err) + '</div>';
+      });
+    }
+
+    function resetForm() {
+      document.getElementById('submission-form').reset();
+      document.getElementById('f-fakultas').value = '';
+      document.getElementById('f-jenis').value = '';
+      updateProdiOptions();
+      toggleCustomJenis();
+      _nimAutofilled = false;
+      setNimLookupHint('', '');
+      document.getElementById('f-file-info').textContent = 'Wajib mengunggah berkas dokumen dalam format PDF (.pdf, maks. 10 MB).';
+      document.getElementById('f-file-info').style.color = 'var(--muted)';
+      if (DETECTED_USER_EMAIL) applyAutoEmail(DETECTED_USER_EMAIL, true);
+      else {
+        try {
+          var saved = localStorage.getItem('epg_student_email') || '';
+          if (saved) applyAutoEmail(saved, false);
+        } catch (_) {}
+      }
+      document.getElementById('submission-form').classList.remove('hidden');
+      document.getElementById('receipt-box').classList.add('hidden');
+    }
+
+    function handleTrack(e) { e.preventDefault(); runTrackSearch(); }
+
+    function runTrackSearch() {
+      var q = (document.getElementById('t-query').value || '').trim();
+      var jenis = document.getElementById('t-jenis').value;
+      var out = document.getElementById('track-results');
+      if (q.length < 2) {
+        out.innerHTML = '';
+        return;
+      }
+      out.innerHTML = '<div class="card">Mencari data pengajuan...</div>';
+
+      callPublicApi('track', { q: q, jenis: jenis }).then(function (items) {
+        if (!items || items.length === 0) {
+          out.innerHTML = '<div class="card">Tidak ditemukan pengajuan untuk pencarian <strong>' + esc(q) + '</strong>.</div>';
+          return;
+        }
+        out.innerHTML = items.map(function (it) {
+          var rejected = it.status === 'Ditolak';
+          var link = safeUrl(it.linkBerkas);
+          return (
+            '<div class="card" style="margin-bottom:14px">' +
+              '<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:10px">' +
+                '<div><span class="mono" style="font-size:12px;color:var(--navy);font-weight:700">' + esc(it.kodeRegistrasi) + '</span> · <span style="font-size:12px;color:var(--muted)">' + fmtDate(it.tanggalPengajuan) + '</span>' +
+                '<div style="font-size:16px;font-weight:700;margin-top:4px">' + esc(it.namaMahasiswa) + ' <span class="mono" style="font-size:13px;color:var(--muted)">(' + esc(it.nim) + ')</span></div>' +
+                '<div style="font-size:12px;font-weight:600;color:var(--gold);margin-top:2px">' + esc(it.fakultas || '') + ' · ' + esc(it.programStudi || '') + '</div>' +
+                '<div style="font-size:13px;color:var(--navy);font-weight:600;margin-top:2px">' + esc(it.jenisPengesahan) + '</div></div>' +
+                '<div class="' + statusClass(it.status) + '">' + esc(statusLabel(it.status)) + '</div>' +
+              '</div>' +
+              (link ? '<p style="margin:10px 0 4px"><a href="' + esc(link) + '" target="_blank" rel="noopener noreferrer" style="font-size:13px;color:var(--navy);font-weight:600">Cek Tautan Berkas (Tab Baru) &nearr;</a></p>' : '') +
+              (rejected
+                ? '<div class="alert alert-err" style="margin-top:12px;margin-bottom:0">' +
+                    '<strong>Alasan Penolakan:</strong> ' + esc(it.catatanAdmin || 'Berkas belum memenuhi syarat.') +
+                    '<div style="font-size:12px;margin-top:4px">Pemberitahuan penolakan juga telah dikirimkan ke email pengaju (' + esc(it.kontak) + ').</div>' +
+                  '</div>'
+                : '') +
+            '</div>'
+          );
+        }).join('');
+      }).catch(function (err) {
+        out.innerHTML = '<div class="alert alert-err">' + esc(err.message || err) + '</div>';
+      });
+    }
+
+    function openVerifyCode(kode) {
+      switchTab('verifikasi');
+      document.getElementById('v-kode').value = kode;
+      runVerify(kode);
+    }
+
+    function handleVerify(e) { e.preventDefault(); runVerify(document.getElementById('v-kode').value); }
+
+    function runVerify(kode) {
+      var out = document.getElementById('verify-result');
+      out.innerHTML = '<div class="card">Memeriksa keaslian dokumen...</div>';
+      callPublicApi('verify', { kode: kode }).then(function (res) {
+        var inst = res.institution || {};
+        var sub = res.submission;
+        var banner = res.valid
+          ? '<div class="alert alert-ok"><strong>DOKUMEN SAH &amp; TERVERIFIKASI RESMI</strong><br/>' + esc(res.message) + '</div>'
+          : '<div class="alert alert-err"><strong>BELUM / TIDAK TERVERIFIKASI</strong><br/>' + esc(res.message) + '</div>';
+        var body = sub
+          ? '<div class="grid-2" style="font-size:14px;margin-top:12px">' +
+              '<div><small style="color:var(--muted)">Token Verifikasi</small><div class="mono" style="font-weight:700">' + esc(sub.tokenVerifikasi || 'Menunggu ACC') + '</div></div>' +
+              '<div><small style="color:var(--muted)">Kode Registrasi</small><div class="mono">' + esc(sub.kodeRegistrasi) + '</div></div>' +
+              '<div><small style="color:var(--muted)">Nama Mahasiswa</small><div><strong>' + esc(sub.namaMahasiswa) + '</strong></div></div>' +
+              '<div><small style="color:var(--muted)">NIM</small><div class="mono">' + esc(sub.nim) + '</div></div>' +
+              '<div><small style="color:var(--muted)">Fakultas</small><div><strong>' + esc(sub.fakultas || inst.namaFakultas) + '</strong></div></div>' +
+              '<div><small style="color:var(--muted)">Program Studi</small><div>' + esc(sub.programStudi) + '</div></div>' +
+              '<div><small style="color:var(--muted)">Jenis Pengesahan</small><div><strong>' + esc(sub.jenisPengesahan) + '</strong></div></div>' +
+              '<div><small style="color:var(--muted)">Tanggal Disahkan (ACC)</small><div>' + fmtDate(sub.tanggalDisahkan) + '</div></div>' +
+            '</div>' +
+            (res.valid ? '<div style="border-top:1px solid var(--border);margin-top:16px;padding-top:14px"><div>Disahkan secara digital oleh ' + esc(inst.jabatanPenandatangan) + ':</div><div class="serif" style="font-size:18px;font-weight:700;color:var(--navy);margin-top:4px">' + esc(inst.namaDekan) + '</div><div class="mono" style="font-size:12px;color:var(--muted)">NIK. ' + esc(inst.nipDekan) + '</div><p style="font-size:12px;color:var(--muted);margin-top:10px">Barcode QR Code resmi hanya dikirimkan langsung ke email pengaju untuk menjaga keamanan dokumen.</p></div>' : '')
+          : '';
+        out.innerHTML =
+          '<div class="card" style="padding:0;overflow:hidden">' +
+            '<div style="background:linear-gradient(125deg,#2D0F4F 0%,#4A1D7A 60%,#6B21A8 100%);color:#fff;padding:22px;border-bottom:3px solid #F59E0B;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap">' +
+              '<div>' +
+                '<div style="font-size:12px;color:#FBBF24;font-weight:600">' + esc(inst.namaUniversitas) + '</div>' +
+                '<div class="serif" style="font-size:20px;font-weight:700">' + esc((sub && sub.fakultas) || inst.namaFakultas) + '</div>' +
+                '<div style="font-size:12px;color:#E9D5FF">Sertifikat Validasi Pengesahan Digital Dekan</div>' +
+              '</div>' +
+              '<div style="background:#FFFFFF;border-radius:8px;padding:7px 10px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0">' +
+                '<img class="js-amikom-logo" alt="Universitas AMIKOM Yogyakarta" width="102" height="38" style="height:38px;width:auto;display:block;object-fit:contain" />' +
+              '</div>' +
+            '</div>' +
+            '<div style="padding:22px">' + banner + body + '</div>' +
+          '</div>';
+        hydrateAmikomLogos();
+      }).catch(function (err) {
+        out.innerHTML = '<div class="alert alert-err">' + esc(err.message || err) + '</div>';
+      });
+    }
+
+    (function init() {
+      if (IS_EMBED) {
+        document.getElementById('hero-banner').classList.add('embed-compact');
+      }
+      if (DETECTED_USER_EMAIL && DETECTED_USER_EMAIL.indexOf('@') !== -1) {
+        applyAutoEmail(DETECTED_USER_EMAIL, true);
+      } else {
+        try {
+          var savedEmail = stripWrappingQuotes(localStorage.getItem('epg_student_email') || '');
+          if (savedEmail && savedEmail.indexOf('@') !== -1) {
+            localStorage.setItem('epg_student_email', savedEmail);
+            applyAutoEmail(savedEmail, false);
+          } else {
+            localStorage.removeItem('epg_student_email');
+          }
+        } catch (_) {}
+      }
+
+      var selForm = document.getElementById('f-jenis');
+      var selTrack = document.getElementById('t-jenis');
+      function fillOptions(opts) {
+        var prevJenis = selForm.value || '';
+        selForm.innerHTML = '';
+        var ph = document.createElement('option');
+        ph.value = '';
+        ph.disabled = true;
+        ph.selected = !prevJenis;
+        ph.textContent = '-- Pilih Jenis Pengesahan --';
+        selForm.appendChild(ph);
+        selTrack.innerHTML = '<option value="SEMUA">Semua Jenis Pengesahan</option>';
+        (opts || DEFAULT_JENIS).forEach(function (o) {
+          selForm.add(new Option(o, o));
+          selTrack.add(new Option(o, o));
+        });
+        if (prevJenis && (opts || DEFAULT_JENIS).indexOf(prevJenis) !== -1) {
+          selForm.value = prevJenis;
+        } else {
+          selForm.value = '';
+        }
+      }
+      fillOptions(DEFAULT_JENIS);
+
+      callPublicApi('config').then(function (cfg) {
+        if (cfg && cfg.institution) {
+          document.getElementById('hero-inst').textContent = cfg.institution.namaUniversitas;
+        }
+        if (cfg && cfg.userEmail) {
+          applyAutoEmail(cfg.userEmail, true);
+        }
+        if (cfg && cfg.prodiPerFakultas && typeof cfg.prodiPerFakultas === 'object') {
+          PRODI_MAP = cfg.prodiPerFakultas;
+          updateProdiOptions();
+        }
+        if (cfg && Array.isArray(cfg.jenisOptions) && cfg.jenisOptions.length) {
+          fillOptions(cfg.jenisOptions);
+        }
+      }).catch(function () {});
+
+      if (INITIAL_VERIFY && INITIAL_VERIFY.length >= 3) openVerifyCode(INITIAL_VERIFY);
+    })();
+  </script>
+</body>
+</html>
