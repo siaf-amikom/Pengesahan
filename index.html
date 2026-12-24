@@ -187,7 +187,7 @@
             <label for="f-kontak">Email Mahasiswa AMIKOM (@students.amikom.ac.id) *</label>
             <input id="f-kontak" name="email" type="email" autocomplete="email" required pattern="^[^\s@]+@students\.amikom\.ac\.id$" title="Wajib menggunakan email berdomain @students.amikom.ac.id" placeholder="nama@students.amikom.ac.id" />
             <div id="email-hint" style="font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.4">
-              Wajib menggunakan email <strong style="color:var(--navy)">@students.amikom.ac.id</strong> untuk pengiriman Barcode QR Code (ACC) atau notifikasi penolakan.
+              Wajib menggunakan email <strong style="color:var(--navy)">@students.amikom.ac.id</strong> untuk pengiriman Barcode QR Code (APPROVED) atau notifikasi REJECTED.
             </div>
           </div>
         </div>
@@ -386,8 +386,8 @@
       var jam = d.toLocaleTimeString('id-ID', { hour:'2-digit', minute:'2-digit', hour12:false, timeZone:'Asia/Jakarta' });
       return tgl + ', ' + jam + ' WIB';
     }
-    function statusClass(st) { return st === 'ACC' ? 'st-disahkan' : st === 'Ditolak' ? 'st-revisi' : 'st-menunggu'; }
-    function statusLabel(st) { return st === 'ACC' ? 'ACC (Disahkan)' : st === 'Ditolak' ? 'Ditolak' : 'Menunggu Eksekusi'; }
+    function statusClass(st) { return st === 'APPROVED' ? 'st-disahkan' : st === 'REJECTED' ? 'st-revisi' : 'st-menunggu'; }
+    function statusLabel(st) { return st === 'APPROVED' ? 'APPROVED' : st === 'REJECTED' ? 'REJECTED' : 'Menunggu Eksekusi'; }
 
     // Unified Transport (works inside Google Apps Script OR standalone HTML/iframe via fetch)
     function callPublicApi(method, args) {
@@ -806,7 +806,7 @@
         input.value = currentClean;
       }
       if (fromGoogleSession && hint) {
-        hint.textContent = 'Email @students.amikom.ac.id terdeteksi otomatis dari akun Google Anda. Barcode ACC atau pemberitahuan penolakan akan dikirim ke email ini.';
+        hint.textContent = 'Email @students.amikom.ac.id terdeteksi otomatis dari akun Google Anda. Barcode APPROVED atau pemberitahuan REJECTED akan dikirim ke email ini.';
         hint.style.color = 'var(--green)';
       }
     }
@@ -887,7 +887,7 @@
         var box = document.getElementById('receipt-box');
         box.classList.remove('hidden');
         box.innerHTML =
-          '<div class="alert alert-ok"><strong>Pengajuan &amp; Berkas PDF Berhasil Diterima!</strong> Barcode QR Code (jika ACC) atau pemberitahuan penolakan akan dikirim langsung ke email Anda.</div>' +
+          '<div class="alert alert-ok"><strong>Pengajuan &amp; Berkas PDF Berhasil Diterima!</strong> Barcode QR Code (jika APPROVED) atau pemberitahuan REJECTED akan dikirim langsung ke email Anda.</div>' +
           '<p class="mono" style="font-size:24px;font-weight:700;color:var(--navy);margin:8px 0">' + esc(res.kodeRegistrasi) + '</p>' +
           '<p style="font-size:14px"><strong>' + esc(res.namaMahasiswa) + '</strong> (' + esc(res.nim) + ') — ' + esc(res.fakultas) + '<br/>' + esc(res.jenisPengesahan) + '</p>' +
           '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">' +
@@ -939,7 +939,7 @@
           return;
         }
         out.innerHTML = items.map(function (it) {
-          var rejected = it.status === 'Ditolak';
+          var rejected = it.status === 'REJECTED';
           var link = safeUrl(it.linkBerkas);
           return (
             '<div class="card" style="margin-bottom:14px">' +
@@ -949,14 +949,14 @@
                 '<div style="font-size:12px;font-weight:600;color:var(--gold);margin-top:2px">' + esc(it.fakultas || '') + ' · ' + esc(it.programStudi || '') + '</div>' +
                 '<div style="font-size:13px;color:var(--navy);font-weight:600;margin-top:2px">' + esc(it.jenisPengesahan) + '</div></div>' +
                 '<div style="text-align:right"><div class="' + statusClass(it.status) + '">' + esc(statusLabel(it.status)) + '</div>' +
-                (it.status === 'ACC' && it.tanggalDisahkan ? '<div class="mono" style="font-size:11px;color:var(--muted);margin-top:3px">Disahkan: ' + fmtDateTime(it.tanggalDisahkan) + '</div>' : it.status === 'Ditolak' && it.updatedAt ? '<div class="mono" style="font-size:11px;color:var(--muted);margin-top:3px">Dieksekusi: ' + fmtDateTime(it.updatedAt) + '</div>' : '') +
+                (it.status === 'APPROVED' && it.tanggalDisahkan ? '<div class="mono" style="font-size:11px;color:var(--muted);margin-top:3px">Disahkan: ' + fmtDateTime(it.tanggalDisahkan) + '</div>' : it.status === 'REJECTED' && it.updatedAt ? '<div class="mono" style="font-size:11px;color:var(--muted);margin-top:3px">Dieksekusi: ' + fmtDateTime(it.updatedAt) + '</div>' : '') +
                 '</div>' +
               '</div>' +
               (link ? '<p style="margin:10px 0 4px"><a href="' + esc(link) + '" target="_blank" rel="noopener noreferrer" style="font-size:13px;color:var(--navy);font-weight:600">Cek Tautan Berkas (Tab Baru) &nearr;</a></p>' : '') +
               (rejected
                 ? '<div class="alert alert-err" style="margin-top:12px;margin-bottom:0">' +
-                    '<strong>Alasan Penolakan:</strong> ' + esc(it.catatanAdmin || 'Berkas belum memenuhi syarat.') +
-                    '<div style="font-size:12px;margin-top:4px">Pemberitahuan penolakan juga telah dikirimkan ke email pengaju (' + esc(it.kontak) + ').</div>' +
+                    '<strong>Alasan Penolakan (REJECTED):</strong> ' + esc(it.catatanAdmin || 'Berkas belum memenuhi syarat.') +
+                    '<div style="font-size:12px;margin-top:4px">Pemberitahuan REJECTED juga telah dikirimkan ke email pengaju (' + esc(it.kontak) + ').</div>' +
                   '</div>'
                 : '') +
             '</div>'
@@ -986,14 +986,14 @@
           : '<div class="alert alert-err"><strong>BELUM / TIDAK TERVERIFIKASI</strong><br/>' + esc(res.message) + '</div>';
         var body = sub
           ? '<div class="grid-2" style="font-size:14px;margin-top:12px">' +
-              '<div><small style="color:var(--muted)">Token Verifikasi</small><div class="mono" style="font-weight:700">' + esc(sub.tokenVerifikasi || 'Menunggu ACC') + '</div></div>' +
+              '<div><small style="color:var(--muted)">Token Verifikasi</small><div class="mono" style="font-weight:700">' + esc(sub.tokenVerifikasi || 'Menunggu APPROVED') + '</div></div>' +
               '<div><small style="color:var(--muted)">Kode Registrasi</small><div class="mono">' + esc(sub.kodeRegistrasi) + '</div></div>' +
               '<div><small style="color:var(--muted)">Nama Mahasiswa</small><div><strong>' + esc(sub.namaMahasiswa) + '</strong></div></div>' +
               '<div><small style="color:var(--muted)">NIM</small><div class="mono">' + esc(sub.nim) + '</div></div>' +
               '<div><small style="color:var(--muted)">Fakultas</small><div><strong>' + esc(sub.fakultas || inst.namaFakultas) + '</strong></div></div>' +
               '<div><small style="color:var(--muted)">Program Studi</small><div>' + esc(sub.programStudi) + '</div></div>' +
               '<div><small style="color:var(--muted)">Jenis Pengesahan</small><div><strong>' + esc(sub.jenisPengesahan) + '</strong></div></div>' +
-              '<div><small style="color:var(--muted)">Tanggal &amp; Waktu Disahkan (ACC)</small><div class="mono">' + fmtDateTime(sub.tanggalDisahkan) + '</div></div>' +
+              '<div><small style="color:var(--muted)">Tanggal &amp; Waktu Disahkan (APPROVED)</small><div class="mono">' + fmtDateTime(sub.tanggalDisahkan) + '</div></div>' +
             '</div>' +
             (res.valid ? '<div style="border-top:1px solid var(--border);margin-top:16px;padding-top:14px"><div>Disahkan secara digital oleh ' + esc(inst.jabatanPenandatangan) + ':</div><div class="serif" style="font-size:18px;font-weight:700;color:var(--navy);margin-top:4px">' + esc(inst.namaDekan) + '</div><div class="mono" style="font-size:12px;color:var(--muted)">NIK. ' + esc(inst.nipDekan) + '</div><p style="font-size:12px;color:var(--muted);margin-top:10px">Barcode QR Code resmi hanya dikirimkan langsung ke email pengaju untuk menjaga keamanan dokumen.</p></div>' : '')
           : '';
