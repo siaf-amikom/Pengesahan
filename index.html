@@ -14,8 +14,8 @@
       --green: #15803D; --blue: #1D4ED8; --amber: #D97706; --red: #B91C1C;
     }
     * { box-sizing: border-box; }
-    html, body { width: 100%; overflow-x: hidden; }
-    body { margin: 0; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--bg); color: var(--text); padding-bottom: 68px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    html, body { width: 100%; overflow-x: clip; }
+    body { margin: 0; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--bg); color: var(--text); padding-top: 98px; padding-bottom: 68px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
     @media (min-width: 768px) { body { padding-bottom: 0; } }
     h1, h2, h3 { text-wrap: balance; }
     .serif { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; letter-spacing: -0.02em; }
@@ -23,7 +23,8 @@
     .hidden { display: none !important; }
     button:focus-visible, a:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
 
-    header { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,0.97); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+    .top-fixed-shell { position: fixed; top: 0; left: 0; right: 0; z-index: 40; box-shadow: 0 3px 12px rgba(45,15,79,0.09); }
+    header { position: relative; background: rgba(255,255,255,0.98); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
     .header-inner { max-width: 1080px; margin: 0 auto; padding: 0 18px; height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
     .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--navy); font-size: 15px; cursor: pointer; border: 0; background: none; padding: 0; white-space: nowrap; flex-shrink: 0; }
     .brand-logo { height: 30px; width: auto; display: block; object-fit: contain; flex-shrink: 0; }
@@ -111,37 +112,39 @@
     .inline-guide li { margin-bottom: 4px; }
     .inline-guide li:last-child { margin-bottom: 0; }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
-    @media print { header, .hero, .mobile-nav, .no-print { display: none !important; } body { background: #fff; } }
+    @media print { .top-fixed-shell, header, .hero, .mobile-nav, .no-print { display: none !important; } body { background: #fff; padding-top: 0 !important; } }
   </style>
 </head>
 <body>
-  <header>
-    <div class="header-inner">
-      <button class="brand serif" onclick="handleMenuClick('ajukan')" aria-label="Beranda E-Pengesahan Universitas AMIKOM Yogyakarta">
-        <img alt="Universitas AMIKOM Yogyakarta" width="81" height="30" class="brand-logo js-amikom-logo" />
-        <span class="brand-sep" aria-hidden="true"></span>
-        <span class="brand-title">E-Pengesahan</span>
-      </button>
-      <nav class="nav-desktop">
-        <button class="nav-link active" id="nav-ajukan" onclick="handleMenuClick('ajukan')">Ajukan Pengesahan</button>
-        <button class="nav-link" id="nav-verifikasi" onclick="handleMenuClick('verifikasi')">Verifikasi QR</button>
-      </nav>
-      <button type="button" id="btn-cek-status" class="btn-status-cta" onclick="handleStatusButtonClick(this)">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span>Cek Status</span>
-      </button>
-    </div>
-  </header>
-
-  <section class="hero" id="hero-banner">
-    <div class="hero-inner">
-      <div class="hero-title-group">
-        <h1 class="serif">Pengesahan Digital Dekan</h1>
-        <span class="hero-kicker" id="hero-inst">Portal Layanan Akademik Dekanat</span>
+  <div class="top-fixed-shell" id="top-fixed-shell">
+    <header>
+      <div class="header-inner">
+        <button class="brand serif" onclick="handleMenuClick('ajukan')" aria-label="Beranda E-Pengesahan Universitas AMIKOM Yogyakarta">
+          <img alt="Universitas AMIKOM Yogyakarta" width="81" height="30" class="brand-logo js-amikom-logo" />
+          <span class="brand-sep" aria-hidden="true"></span>
+          <span class="brand-title">E-Pengesahan</span>
+        </button>
+        <nav class="nav-desktop">
+          <button class="nav-link active" id="nav-ajukan" onclick="handleMenuClick('ajukan')">Ajukan Pengesahan</button>
+          <button class="nav-link" id="nav-verifikasi" onclick="handleMenuClick('verifikasi')">Verifikasi QR</button>
+        </nav>
+        <button type="button" id="btn-cek-status" class="btn-status-cta" onclick="handleStatusButtonClick(this)">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Cek Status</span>
+        </button>
       </div>
-      <p class="hero-sub">Ajukan pengesahan dokumen daring &amp; validasi keaslian QR Code resmi.</p>
-    </div>
-  </section>
+    </header>
+
+    <section class="hero" id="hero-banner">
+      <div class="hero-inner">
+        <div class="hero-title-group">
+          <h1 class="serif">Pengesahan Digital Dekan</h1>
+          <span class="hero-kicker" id="hero-inst">Portal Layanan Akademik Dekanat</span>
+        </div>
+        <p class="hero-sub">Ajukan pengesahan dokumen daring &amp; validasi keaslian QR Code resmi.</p>
+      </div>
+    </section>
+  </div>
 
   <main>
     <!-- FORMULIR PENGAJUAN -->
@@ -359,8 +362,8 @@
       if (d.length <= 4) return d.slice(0, 2) + '.' + d.slice(2);
       return d.slice(0, 2) + '.' + d.slice(2, 4) + '.' + d.slice(4);
     }
-    function fmtDate(iso) {
-      if (!iso) return '—';
+    function parseSmartDate(iso) {
+      if (!iso) return null;
       var s = String(iso).trim();
       var m = s.match(/^(\d{4})-(\d{2})-(\d{2})(.*)$/);
       if (m) {
@@ -368,7 +371,20 @@
         if (p2 > 12 && p3 >= 1 && p3 <= 12) s = m[1] + '-' + m[3] + '-' + m[2] + (m[4] || '');
       }
       var d = new Date(s);
-      return isNaN(d.getTime()) ? esc(iso) : d.toLocaleDateString('id-ID', { day:'2-digit', month:'short', year:'numeric', timeZone:'Asia/Jakarta' });
+      return isNaN(d.getTime()) ? null : d;
+    }
+    function fmtDate(iso) {
+      if (!iso) return '—';
+      var d = parseSmartDate(iso);
+      return !d ? esc(iso) : d.toLocaleDateString('id-ID', { day:'2-digit', month:'short', year:'numeric', timeZone:'Asia/Jakarta' });
+    }
+    function fmtDateTime(iso) {
+      if (!iso) return '—';
+      var d = parseSmartDate(iso);
+      if (!d) return esc(iso);
+      var tgl = d.toLocaleDateString('id-ID', { day:'2-digit', month:'short', year:'numeric', timeZone:'Asia/Jakarta' });
+      var jam = d.toLocaleTimeString('id-ID', { hour:'2-digit', minute:'2-digit', hour12:false, timeZone:'Asia/Jakarta' });
+      return tgl + ', ' + jam + ' WIB';
     }
     function statusClass(st) { return st === 'ACC' ? 'st-disahkan' : st === 'Ditolak' ? 'st-revisi' : 'st-menunggu'; }
     function statusLabel(st) { return st === 'ACC' ? 'ACC (Disahkan)' : st === 'Ditolak' ? 'Ditolak' : 'Menunggu Eksekusi'; }
@@ -928,11 +944,13 @@
           return (
             '<div class="card" style="margin-bottom:14px">' +
               '<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:10px">' +
-                '<div><span class="mono" style="font-size:12px;color:var(--navy);font-weight:700">' + esc(it.kodeRegistrasi) + '</span> · <span style="font-size:12px;color:var(--muted)">' + fmtDate(it.tanggalPengajuan) + '</span>' +
+                '<div><span class="mono" style="font-size:12px;color:var(--navy);font-weight:700">' + esc(it.kodeRegistrasi) + '</span> · <span class="mono" style="font-size:11.5px;color:var(--muted)">' + fmtDateTime(it.tanggalPengajuan) + '</span>' +
                 '<div style="font-size:16px;font-weight:700;margin-top:4px">' + esc(it.namaMahasiswa) + ' <span class="mono" style="font-size:13px;color:var(--muted)">(' + esc(it.nim) + ')</span></div>' +
                 '<div style="font-size:12px;font-weight:600;color:var(--gold);margin-top:2px">' + esc(it.fakultas || '') + ' · ' + esc(it.programStudi || '') + '</div>' +
                 '<div style="font-size:13px;color:var(--navy);font-weight:600;margin-top:2px">' + esc(it.jenisPengesahan) + '</div></div>' +
-                '<div class="' + statusClass(it.status) + '">' + esc(statusLabel(it.status)) + '</div>' +
+                '<div style="text-align:right"><div class="' + statusClass(it.status) + '">' + esc(statusLabel(it.status)) + '</div>' +
+                (it.status === 'ACC' && it.tanggalDisahkan ? '<div class="mono" style="font-size:11px;color:var(--muted);margin-top:3px">Disahkan: ' + fmtDateTime(it.tanggalDisahkan) + '</div>' : it.status === 'Ditolak' && it.updatedAt ? '<div class="mono" style="font-size:11px;color:var(--muted);margin-top:3px">Dieksekusi: ' + fmtDateTime(it.updatedAt) + '</div>' : '') +
+                '</div>' +
               '</div>' +
               (link ? '<p style="margin:10px 0 4px"><a href="' + esc(link) + '" target="_blank" rel="noopener noreferrer" style="font-size:13px;color:var(--navy);font-weight:600">Cek Tautan Berkas (Tab Baru) &nearr;</a></p>' : '') +
               (rejected
@@ -975,7 +993,7 @@
               '<div><small style="color:var(--muted)">Fakultas</small><div><strong>' + esc(sub.fakultas || inst.namaFakultas) + '</strong></div></div>' +
               '<div><small style="color:var(--muted)">Program Studi</small><div>' + esc(sub.programStudi) + '</div></div>' +
               '<div><small style="color:var(--muted)">Jenis Pengesahan</small><div><strong>' + esc(sub.jenisPengesahan) + '</strong></div></div>' +
-              '<div><small style="color:var(--muted)">Tanggal Disahkan (ACC)</small><div>' + fmtDate(sub.tanggalDisahkan) + '</div></div>' +
+              '<div><small style="color:var(--muted)">Tanggal &amp; Waktu Disahkan (ACC)</small><div class="mono">' + fmtDateTime(sub.tanggalDisahkan) + '</div></div>' +
             '</div>' +
             (res.valid ? '<div style="border-top:1px solid var(--border);margin-top:16px;padding-top:14px"><div>Disahkan secara digital oleh ' + esc(inst.jabatanPenandatangan) + ':</div><div class="serif" style="font-size:18px;font-weight:700;color:var(--navy);margin-top:4px">' + esc(inst.namaDekan) + '</div><div class="mono" style="font-size:12px;color:var(--muted)">NIK. ' + esc(inst.nipDekan) + '</div><p style="font-size:12px;color:var(--muted);margin-top:10px">Barcode QR Code resmi hanya dikirimkan langsung ke email pengaju untuk menjaga keamanan dokumen.</p></div>' : '')
           : '';
@@ -999,9 +1017,24 @@
       });
     }
 
+    function syncTopFixedOffset() {
+      var shell = document.getElementById('top-fixed-shell');
+      if (!shell) return;
+      var h = Math.ceil(shell.getBoundingClientRect().height);
+      if (h > 0) document.body.style.paddingTop = h + 'px';
+    }
+
     (function init() {
       if (IS_EMBED) {
         document.getElementById('hero-banner').classList.add('embed-compact');
+      }
+      syncTopFixedOffset();
+      window.addEventListener('resize', syncTopFixedOffset);
+      if (typeof ResizeObserver !== 'undefined') {
+        try {
+          var shellEl = document.getElementById('top-fixed-shell');
+          if (shellEl) new ResizeObserver(syncTopFixedOffset).observe(shellEl);
+        } catch (_) {}
       }
       if (DETECTED_USER_EMAIL && DETECTED_USER_EMAIL.indexOf('@') !== -1) {
         applyAutoEmail(DETECTED_USER_EMAIL, true);
